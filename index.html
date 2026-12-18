@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://itsyunnie.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200..600&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200..600&family=Geist+Mono:wght@400..600&family=Pixelify+Sans:wght@400..700&display=swap">
 <style>
 /* Hallmark · shape: a dive, surface to midnight · genre: atmospheric · theme: custom (by request) · job: hire · idea: "Reading Yunnie's portfolio is a dive from the bright surface to the midnight zone." · vibe: "quiet, careful, curious, drawn in dots"
  * paper: oklch(100% 0 0) · accent: oklch(89% 0.11 176) · display: Albert Sans 200 · body: Albert Sans 400 · hero: a centred greeting and a search bar over live dotted water · nav: frosted pill, top centre · footer: one centred line under the contact bookend · imagery: the owner's photo and product screenshots as dot halftones, two drawn plates where no image exists yet · signature: the dotted ocean that darkens as you dive, with fish you can feed and catch
@@ -38,12 +38,14 @@
   color-scheme:light;
   --font-ui:"Albert Sans",ui-sans-serif,system-ui,sans-serif;
   --font-mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --font-px:"Pixelify Sans","Geist Mono",ui-monospace,monospace;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-io:cubic-bezier(.77,0,.175,1);
   --ease-drawer:cubic-bezier(.32,.72,0,1);
   --sea-0:#ffffff;--sea-10:#fbfdfd;--sea-30:#f0f6f6;--sea-120:#e1edf0;--sea-200:#d2e4e9;--sea-260:#17394f;--sea-400:#0e2a3d;--sea-900:#081a27;--sea-1100:#040b11;
   --glyph-0:#889692;--glyph-10:#85948f;--glyph-30:#7b9095;--glyph-120:#6c868f;--glyph-200:#5f7c87;--glyph-260:#7397ac;--glyph-400:#668aa2;--glyph-900:#527189;--glyph-1100:#445e73;
-  --glow:#74f0db;
+  --glow:#74f0db;--gold:#ffd34d;
+  --fl-d:rgba(27,40,45,.34);--fl-l:rgba(190,222,236,.3);
   --ink-d:#1b282d;--muted-d:#53646a;--line-d:rgba(27,40,45,.1);--glass-d:rgba(255,255,255,.58);--hi-d:rgba(255,255,255,.92);--panel-d:rgba(255,255,255,.8);--hover-d:rgba(27,40,45,.06);--shade-d:rgba(24,48,60,.08);--sheen-d:rgba(255,255,255,.45);--inv-d:#ffffff;
   --ink-l:#e4eef2;--muted-l:#a3b6c0;--line-l:rgba(190,222,236,.15);--glass-l:rgba(12,30,44,.52);--hi-l:rgba(10,25,37,.95);--panel-l:rgba(9,25,38,.72);--hover-l:rgba(190,222,236,.1);--shade-l:rgba(0,6,12,.34);--sheen-l:rgba(190,225,240,.06);--inv-l:#0b1a24;
   --r-lg:22px;--r-md:14px;--r-sm:10px;
@@ -163,6 +165,8 @@ html:not(.js) .zone[data-ink=light],html:not(.js) .band[data-ink=light]{backgrou
   .role-more{padding-left:0}
 }
 .flash{animation:flash 1.7s var(--ease-out)}
+.card.flash,.row.flash{animation:ring 1.7s var(--ease-out)}
+@keyframes ring{0%,35%{outline:6px solid color-mix(in oklab,var(--ink) 16%,transparent);outline-offset:4px}100%{outline:6px solid transparent;outline-offset:4px}}
 @keyframes flash{0%,35%{background-color:var(--hover);box-shadow:0 0 0 12px var(--hover)}100%{background-color:transparent;box-shadow:0 0 0 12px transparent}}
 
 /* bands between zones */
@@ -171,26 +175,202 @@ html:not(.js) .zone[data-ink=light],html:not(.js) .band[data-ink=light]{backgrou
 .band-m{display:block;margin-bottom:6px;font:500 13px/1 var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums}
 .band-deep{min-height:56vh;align-content:center}
 
-/* projects */
-.work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px 40px;margin-top:48px}
-@media (min-width:760px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work.work-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end}}
-.work{display:block;min-width:0;color:inherit;text-decoration:none;border-radius:var(--r-md)}
-.work:focus-visible{outline-offset:8px}
+/* dot pictures: the row thumbnails, the case page and the portrait */
 .thumb{position:relative;margin:0;aspect-ratio:16/10;border-radius:var(--r-md);overflow:hidden;background:color-mix(in oklab,var(--ink) 5%,transparent);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
 .thumb canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .thumb .color{clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .28s var(--ease-out)}
 .thumb.is-up .color{clip-path:circle(150% at var(--x,50%) var(--y,50%));transition-duration:.75s}
-.work-lead .thumb{aspect-ratio:16/9}
-.work-title{margin-top:18px;font-size:22px}
-.work-text p{margin:6px 0 0;color:var(--muted);max-width:46ch}
-.work-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
-.work-text .work-meta{margin-top:12px}
-.small-things{margin-top:88px;max-width:820px}
-.things{list-style:none;margin:16px 0 0;padding:0}
-.things li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline;border-radius:10px}
+
+/* experience: one fishing line through internships and projects, newest first */
+#experience{--ring:var(--sea-120)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border-radius:11px;border:1px solid color-mix(in oklab,var(--ink) 12%,transparent);background:var(--glass);color:var(--ink);font-size:14.5px;white-space:nowrap;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover{border-color:color-mix(in oklab,var(--ink) 26%,transparent)}}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--inv)}
+.chip .mk{position:static;transform:none;box-shadow:none}
+.chip .mk-intern{width:9px;height:9px;background:currentColor}
+.chip .mk-proj{width:8px;height:8px;background:transparent;border-color:currentColor;transform:rotate(45deg)}
+html:not(.js) .chips{display:none}
+/* without JS the line is a plain rule behind the markers */
+html:not(.js) .tl-wrap::before{content:"";position:absolute;left:52.25px;top:0;bottom:0;width:1.5px;background:var(--fl-d)}
+@media (max-width:640px){html:not(.js) .tl-wrap::before{left:35.25px}}
+.tl-wrap{position:relative;padding-left:72px}
+.tl,.school{display:grid;gap:16px}
+.school{position:relative}
+.school::before{content:"";position:absolute;left:-50px;top:-6px;bottom:-6px;width:9px;border:1.5px solid color-mix(in oklab,var(--ink) 24%,transparent);border-right:0;pointer-events:none}
+.school.cut::before{border-bottom:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.br-label{position:absolute;left:-71px;top:6px;margin:0;writing-mode:vertical-rl;font:500 11.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+.br-label em{display:inline-block;margin-top:.7em;font-style:normal;opacity:.7}
+.ev{position:relative;scroll-margin-top:110px}
+.mk{position:absolute;left:-18.25px;top:var(--mt,37px);display:block;width:13px;height:13px;flex:none;transform:translate(-50%,-50%)}
+.mk-intern{border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--ring)}
+.mk-proj{width:11px;height:11px;background:var(--sea-0);border:1.5px solid var(--ink);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 4px var(--ring)}
+.mk-side{width:11px;height:11px;border-radius:50%;background:var(--ring);border:1.5px solid var(--muted);box-shadow:0 0 0 4px var(--ring)}
+.ev-row{--mt:27px}
+.ev .when{white-space:normal;padding-top:0}
+.when i{margin:0 .45em;font-style:normal;opacity:.55}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 28px 16px;box-shadow:0 14px 40px var(--shade)}
+.card .h3{margin-top:6px;font-size:22px}
+.org{margin:1px 0 0;color:var(--muted)}
+.sum{margin:14px 0 0;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;min-width:0;padding-right:14px}
+.stats>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats dd{margin:0;font-weight:300;font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats dt{max-width:22ch;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none}
+.medal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding-right:16px}
+.medal+.medal{padding-left:18px;border-left:1px solid var(--line)}
+.medal svg{display:block;grid-row:span 2;width:26px;height:34px}
+.medal b{font-weight:300;font-size:26px;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.medal span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+.details{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.details:not([hidden]){animation:unfold .32s var(--ease-out)}
+.card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.tags{font-size:14px;color:var(--muted)}
+.more-btn{display:inline-flex;align-items:center;gap:6px;height:34px;margin-left:auto;padding:0 10px 0 12px;border:0;border-radius:10px;background:var(--hover);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s ease,transform .16s var(--ease-out)}
+.more-btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.more-btn:hover{background:color-mix(in oklab,var(--ink) 11%,transparent)}}
+.more-btn .ico{width:16px;height:16px;transition:transform .25s var(--ease-out)}
+.more-btn[aria-expanded=true] .ico{transform:rotate(180deg)}
+html:not(.js) button.more-btn{display:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:22px;align-items:center;padding:13px 14px 13px 22px;border-radius:16px;background:color-mix(in oklab,var(--panel) 62%,transparent);border:1px solid color-mix(in oklab,var(--ink) 7%,transparent);color:inherit;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+a.row:active{transform:scale(.99)}
+a.row:focus-visible{outline-offset:4px}
+@media (hover:hover) and (pointer:fine){a.row:hover{background:var(--panel);border-color:var(--line)}a.row:hover .h3 .ico{transform:translate(2px,-2px)}}
+.row-noimg{grid-template-columns:minmax(0,1fr)}
+.row .h3{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:18px}
+.row .h3 .ico{width:15px;height:15px;color:var(--muted);transition:transform .2s var(--ease-out)}
+.row-line{margin:2px 0 0;max-width:54ch;font-size:15px;color:var(--muted)}
+.row-text,.row .when,.row-line,.row .thumb{display:block}
+.row .thumb{width:100%;border-radius:10px}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0 2px}
+.more-pill{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 16px;border-radius:12px;border:1px solid color-mix(in oklab,var(--ink) 14%,transparent);background:var(--panel);color:var(--ink);font-size:15px;font-weight:500;box-shadow:0 8px 24px var(--shade);transition:transform .16s var(--ease-out),border-color .2s ease}
+.more-pill:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.more-pill:hover{border-color:color-mix(in oklab,var(--ink) 30%,transparent)}}
+.more-pill .ico{width:16px;height:16px}
+.more-note{font-size:15px;color:var(--muted)}
+.fl-layer{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fl{position:absolute;width:1.5px;background:var(--fl-d)}
+.fl-dots{width:2px;background:radial-gradient(circle,var(--fl-d) 1px,transparent 1.3px) 0 0/2px 7px repeat-y}
+.also{margin-top:72px;max-width:680px}
+.also .h3{font-size:17px}
+.things{list-style:none;margin:12px 0 0;padding:0}
+.things li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);border-radius:10px}
 .thing-name{color:var(--ink)}
 .thing-line{color:var(--muted)}
 @media (max-width:639px){.things li{grid-template-columns:minmax(0,1fr)}}
+
+/* the pond: places I'd send a friend to eat, drawn as pixel fish */
+.pond-head{max-width:640px}
+.pond-head p{margin:14px 0 0;max-width:46ch;color:var(--muted)}
+.game{position:relative;width:fit-content;max-width:100%;margin:40px auto 0;padding:4px;background:#07131c;box-shadow:-4px 0 0 0 var(--glow),4px 0 0 0 var(--glow),0 -4px 0 0 var(--glow),0 4px 0 0 var(--glow)}
+.game::before{content:"";position:absolute;inset:-4px;box-shadow:0 0 30px rgba(116,240,219,.26);pointer-events:none}
+.pond-art{position:relative;display:block;max-width:100%;image-rendering:pixelated;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pond-art:focus-visible{outline:2px dashed var(--glow);outline-offset:-8px}
+.hud{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.px-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px 8px 8px;background:rgba(3,11,17,.78);color:var(--ink-l);font:500 16px/1 var(--font-px);font-variant-numeric:tabular-nums;box-shadow:-2px 0 0 0 rgba(116,240,219,.55),2px 0 0 0 rgba(116,240,219,.55),0 -2px 0 0 rgba(116,240,219,.55),0 2px 0 0 rgba(116,240,219,.55)}
+.px-chip canvas,.px-btn canvas{image-rendering:pixelated}
+.px-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 12px 11px;border:0;background:var(--glow);color:#04131b;font:600 16px/1 var(--font-px);letter-spacing:.03em;text-decoration:none;white-space:nowrap;pointer-events:auto;box-shadow:-3px 0 0 0 var(--glow),3px 0 0 0 var(--glow),0 -3px 0 0 var(--glow),0 3px 0 0 var(--glow),inset 0 -3px 0 0 #36b8a2;transition:transform .1s var(--ease-out)}
+.px-btn:active{transform:translateY(2px);box-shadow:-3px 0 0 0 var(--glow),3px 0 0 0 var(--glow),0 -3px 0 0 var(--glow),0 3px 0 0 var(--glow),inset 0 -1px 0 0 #36b8a2}
+.px-btn:focus-visible{outline:2px solid #fff;outline-offset:5px}
+@media (hover:hover) and (pointer:fine){.px-btn:hover{filter:brightness(1.08)}}
+.px-ghost{background:#123447;color:var(--ink-l);box-shadow:-3px 0 0 0 #123447,3px 0 0 0 #123447,0 -3px 0 0 #123447,0 3px 0 0 #123447,inset 0 -3px 0 0 #0a2433}
+.px-ghost:active{box-shadow:-3px 0 0 0 #123447,3px 0 0 0 #123447,0 -3px 0 0 #123447,0 3px 0 0 #123447,inset 0 -1px 0 0 #0a2433}
+.px-x{padding:9px 10px 11px}
+.px-x svg{display:block;width:14px;height:14px;fill:currentColor;shape-rendering:crispEdges}
+.hint{position:absolute;bottom:16px;left:50%;margin:0;padding:7px 10px;transform:translateX(-50%);background:rgba(3,11,17,.62);color:rgba(228,238,242,.92);font:400 15px/1 var(--font-px);white-space:nowrap;pointer-events:none;transition:opacity .2s ease}
+.hint.off{opacity:0}
+.pond-foot{display:flex;flex-wrap:wrap;gap:8px 28px;margin:30px auto 0;font-size:15px;color:var(--muted)}
+.pond-foot a,.tbox-foot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:6px;transition:text-decoration-color .2s ease}
+@media (hover:hover) and (pointer:fine){.pond-foot a:hover,.tbox-foot a:hover{text-decoration-color:var(--ink)}}
+.pond-none{margin:32px 0 0;color:var(--muted)}
+.js .pond-none{display:none}
+html:not(.js) .game{display:none}
+.catch{position:absolute;right:30px;bottom:24px;width:372px;max-height:calc(100% - 106px);overflow:auto;padding:14px 20px 16px;background:#0a1c28;color:var(--ink-l);outline:none;box-shadow:-4px 0 0 0 var(--glow),4px 0 0 0 var(--glow),0 -4px 0 0 var(--glow),0 4px 0 0 var(--glow),0 0 0 8px rgba(3,11,17,.5);animation:pop .22s var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.catch-head{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px dashed rgba(116,240,219,.22)}
+.catch-head canvas{flex:none;image-rendering:pixelated}
+.kicker{margin:0;font:600 20px/1.1 var(--font-px);letter-spacing:.04em;color:var(--glow)}
+.species{margin:6px 0 0;font:400 15px/1.25 var(--font-px);color:var(--muted-l)}
+.catch h3{margin:10px 0 0;font:500 22px/1.25 var(--font-ui);letter-spacing:-.01em;color:var(--ink-l)}
+.catch .meta{margin:3px 0 0;font-size:14.5px;color:var(--muted-l)}
+.catch dl{display:grid;gap:8px;margin:10px 0 0}
+.catch dt{font:500 13px/1 var(--font-px);letter-spacing:.08em;text-transform:uppercase;color:#7fd8c8}
+.catch dd{margin:5px 0 0;font-size:15.5px;line-height:1.5;color:#dbe7ec}
+.catch-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.sample{position:absolute;top:-14px;right:16px;z-index:1;padding:5px 7px;background:#f2c14e;color:#2a1d05;font:600 12px/1 var(--font-px);letter-spacing:.06em;text-transform:uppercase}
+.catch .sample{position:static;display:inline-block;margin:0 0 10px}
+
+/* the tackle box: every place, one tank per craving */
+.tbox{width:min(1080px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:26px 30px;border:0;overflow:auto;overscroll-behavior:contain;background:#0a1c28;color:var(--ink-l);box-shadow:-4px 0 0 0 var(--glow),4px 0 0 0 var(--glow),0 -4px 0 0 var(--glow),0 4px 0 0 var(--glow),0 0 44px rgba(116,240,219,.2)}
+.tbox::backdrop{background:rgba(3,10,16,.74)}
+html.box-open{overflow:hidden}
+.tbox-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.tbox-title{display:flex;align-items:center;gap:12px;margin:0;font:600 28px/1 var(--font-px);letter-spacing:.03em;color:var(--glow)}
+.tbox-title canvas{image-rendering:pixelated}
+.tbox-sub{margin:10px 0 0;color:var(--muted-l)}
+.craves{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.crave{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:0;background:#0f2a3a;color:var(--muted-l);font:500 15px/1 var(--font-px);box-shadow:-2px 0 0 0 #0f2a3a,2px 0 0 0 #0f2a3a,0 -2px 0 0 #0f2a3a,0 2px 0 0 #0f2a3a;transition:color .15s ease}
+.crave b{margin-left:-2px;font-weight:400;opacity:.65}
+.crave canvas{image-rendering:pixelated}
+@media (hover:hover) and (pointer:fine){.crave:hover{color:var(--ink-l)}}
+.crave[aria-pressed=true]{background:var(--glow);color:#04131b;box-shadow:-2px 0 0 0 var(--glow),2px 0 0 0 var(--glow),0 -2px 0 0 var(--glow),0 2px 0 0 var(--glow)}
+.crave:focus-visible,.tank-item:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;align-items:start;margin-top:22px}
+.tank{position:relative;min-width:0}
+.tank-art{display:block;max-width:100%;image-rendering:pixelated;cursor:pointer}
+.tank-label{display:flex;align-items:center;gap:8px;height:28px;margin:8px 0 0;font:600 16px/1 var(--font-px);color:var(--ink-l)}
+.tank-label canvas{image-rendering:pixelated}
+.tank-label .n{margin-left:auto;font-weight:400;color:var(--muted-l)}
+.tank ul{list-style:none;margin:6px 0 0;padding:0}
+.tank-item{display:flex;align-items:center;gap:10px;width:100%;padding:6px 4px;border:0;border-top:1px solid rgba(190,222,236,.08);background:none;color:var(--ink-l);font-size:14.5px;line-height:1.35;text-align:left;transition:background-color .15s ease}
+@media (hover:hover) and (pointer:fine){.tank-item:hover{background:rgba(190,222,236,.07)}}
+.tank-item .fi{flex:none;display:flex;align-items:center;justify-content:center;width:22px}
+.tank-item .fi canvas{image-rendering:pixelated}
+.tank-item .nm{flex:1;min-width:0}
+.tank-item .c{color:var(--muted-l);white-space:nowrap}
+.tank-item.fav .nm{color:var(--gold)}
+.tank-item.fav .nm::after{content:" ★";font-size:12px}
+.tip{position:absolute;z-index:2;padding:6px 8px;transform:translate(-50%,-100%);background:var(--gold);color:#04131b;font:500 14px/1.2 var(--font-px);white-space:nowrap;pointer-events:none;box-shadow:-2px 0 0 0 var(--gold),2px 0 0 0 var(--gold),0 -2px 0 0 var(--gold),0 2px 0 0 var(--gold)}
+.tip::after{content:"";position:absolute;left:calc(50% + var(--nub,0px));bottom:-8px;width:8px;height:6px;margin-left:-4px;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 100%)}
+.tbox-foot{margin:20px 0 0;font-size:14.5px;color:var(--muted-l)}
+@media (max-width:759px){.tanks{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:640px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(var(--gutter-r) * -1);padding:2px var(--gutter-r) 2px 0;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .tl-wrap{padding-left:50px}
+  .mk{left:-13.25px}
+  .school::before{left:-38px;width:7px}
+  .br-label{left:-53px;font-size:10px;letter-spacing:.12em}
+  .card{padding:18px 18px 12px;border-radius:18px}
+  .card .h3{font-size:20px}
+  .ev .when{font-size:14px}
+  .ev-card{--mt:31px}
+  .ev-row{--mt:24px}
+  .stats{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stats>div{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:12px;padding:0}
+  .stats>div+div{padding:0;border:0}
+  .stats dd{min-width:5.2em;font-size:22px}
+  .medals{grid-template-columns:minmax(0,1fr);gap:12px}
+  .medal+.medal{padding-left:0;border:0}
+  .row{grid-template-columns:minmax(0,1fr) 78px;gap:12px;padding:12px 12px 12px 16px}
+  .row .h3{font-size:17px}
+  .row-line{font-size:14.5px}
+  .also{margin-top:56px}
+  .game{margin-top:32px}
+  .hud{top:10px;left:10px;right:10px}
+  .px-chip{padding:6px 8px 6px 6px;font-size:14px}
+  .px-btn{padding:7px 9px 9px;font-size:14px}
+  .hint{bottom:10px;font-size:13px}
+  .catch{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:15;width:auto;max-height:78vh;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 0 0 var(--glow),0 -12px 40px rgba(0,0,0,.45);animation:sheet .3s var(--ease-drawer)}
+  .tbox{width:calc(100% - 20px);max-height:calc(100dvh - 20px);padding:20px 16px}
+  .tbox-title{font-size:23px}
+  .tanks{grid-template-columns:minmax(0,1fr)}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
 
 /* contact: the floor of the dive mirrors the surface */
 .contact{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;padding-bottom:max(96px,calc(env(safe-area-inset-bottom,0px) + 88px))}
@@ -304,7 +484,8 @@ html.case-open .gauge{opacity:0}
   .pill-on{transition:none}
   .toast,.toast.show{transition:opacity .2s ease,visibility 0s;transform:translate(-50%,0)}
   .toast.show .bubbles i{animation:none;opacity:.6}
-  .flash{animation:none}
+  .flash,.card.flash,.row.flash{animation:none}
+  .details:not([hidden]),.catch{animation:none}
 }
 </style>
 </head>
@@ -319,14 +500,15 @@ html.case-open .gauge{opacity:0}
       <a href="#about" data-nav="about">About</a>
       <a href="#education" data-nav="education">Education</a>
       <a href="#experience" data-nav="experience">Experience</a>
-      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#pond" data-nav="pond">Pond</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </div>
-    <div class="pill-on" id="navOn" aria-hidden="true"><span>About</span><span>Education</span><span>Experience</span><span>Projects</span><span>Contact</span></div>
+    <div class="pill-on" id="navOn" aria-hidden="true"><span>About</span><span>Education</span><span>Experience</span><span data-nav="pond">Pond</span><span>Contact</span></div>
   </nav>
 </header>
 
 <main id="dive">
+  <div class="fl-layer" id="flLayer" aria-hidden="true"></div>
   <section id="about" class="zone hero" data-ink="dark" data-anchor="0" aria-labelledby="heroTitle">
     <div class="hero-inner">
       <h1 id="heroTitle" class="hero-title" data-calm=".28">Hi, I’m Yunnie.</h1>
@@ -407,69 +589,158 @@ html.case-open .gauge{opacity:0}
     <div class="wrap split">
       <header class="zone-head" data-calm=".28">
         <h2 id="expTitle" class="h2">Experience</h2>
-        <p>Internships and side work, most recent first. Open one for the details.</p>
+        <p>Internships and projects, newest first. Open one for the details.</p>
+        <div class="chips" id="chips" role="group" aria-label="Show on the timeline">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="intern" aria-pressed="false"><i class="mk mk-intern" aria-hidden="true"></i>Internships</button>
+          <button class="chip" type="button" data-filter="proj" aria-pressed="false"><i class="mk mk-proj" aria-hidden="true"></i>Projects</button>
+        </div>
       </header>
-      <div class="panel roles" data-calm=".1">
-        <details class="role" id="exp-tencent" open data-find="Internship" data-title="AI agent product intern, Tencent">
-          <summary>
-            <span class="when">May to Sep 2026</span>
-            <span class="role-head"><span class="h3">AI agent product intern</span><span class="role-org">Tencent, PCG · QQ</span></span>
-            <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-          </summary>
-          <div class="role-more">
-            <ul class="dash">
-              <li>Brought people search, groups, channels and games into the QQ AI assistant, and turned the rules for triggers, tool calls, results and fallbacks into a standard onboarding playbook.</li>
-              <li>Set up automated tests and manual QC that kept evaluation pass rates above 90%, with every P0 and P1 issue fixed before staged rollout.</li>
-              <li>Designed how the assistant handles implicit requests, and moved evaluation from “did it pick the right skill” to “did the user get done what they came for”.</li>
-              <li>Found that failed people searches often hid a wish to find a community, then linked people search to group and channel recommendations. Click conversion rose from 30% to 63%.</li>
-            </ul>
-            <p class="tools">Agents, evaluation, recommendation. Shenzhen.</p>
+      <div class="tl-wrap" id="tlWrap">
+        <div class="tl" id="tl">
+          <div class="school" role="group" aria-label="At Stanford, 2025 to 2027">
+            <p class="br-label" aria-hidden="true">Stanford <em>2025–27</em></p>
+            <article class="ev ev-card" id="exp-tencent" data-type="intern" data-find="Internship" data-title="AI agent product intern, Tencent">
+              <i class="mk mk-intern" aria-hidden="true"></i>
+              <div class="card" data-calm=".1">
+                <p class="when">May to Sep 2026<i aria-hidden="true">·</i>Shenzhen</p>
+                <h3 class="h3">AI agent product intern</h3>
+                <p class="org">Tencent, PCG · QQ</p>
+                <p class="sum">Brought people search, groups, channels and games into the QQ AI assistant, and turned the rules into a playbook for adding more.</p>
+                <dl class="stats">
+                  <div><dt>click conversion on people search</dt><dd>30% → 63%</dd></div>
+                  <div><dt>evaluation pass rate before rollout</dt><dd>90%+</dd></div>
+                  <div><dt>skills added to the assistant</dt><dd>4</dd></div>
+                </dl>
+                <div class="details" id="exp-tencent-more">
+                  <ul class="dash">
+                    <li>Brought people search, groups, channels and games into the QQ AI assistant, and turned the rules for triggers, tool calls, results and fallbacks into a standard onboarding playbook.</li>
+                    <li>Set up automated tests and manual QC that kept evaluation pass rates above 90%, with every P0 and P1 issue fixed before staged rollout.</li>
+                    <li>Designed how the assistant handles implicit requests, and moved evaluation from “did it pick the right skill” to “did the user get done what they came for”.</li>
+                    <li>Found that failed people searches often hid a wish to find a community, then linked people search to group and channel recommendations. Click conversion rose from 30% to 63%.</li>
+                  </ul>
+                </div>
+                <footer class="card-foot"><span class="tags">Agents · Evaluation · Recommendation</span><button class="more-btn" type="button" aria-expanded="false" aria-controls="exp-tencent-more"><span class="lbl">Details</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></footer>
+              </div>
+            </article>
+            <div class="ev ev-row" id="ev-pipkeep" data-type="proj">
+              <i class="mk mk-proj" aria-hidden="true"></i>
+              <a class="row" href="#work-pipkeep" data-slug="pipkeep" data-find="Project" data-title="PipKeep" data-calm=".2">
+                <span class="row-text"><span class="when">2026<i aria-hidden="true">·</i>Live web app</span>
+                  <span class="h3">PipKeep <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                  <span class="row-line">Save the places friends recommend, with their original message. AI pulls out the details.</span></span>
+                <span class="thumb" aria-hidden="true" data-plate="pipkeep" data-mode="ui"><canvas class="dots"></canvas><canvas class="color"></canvas></span>
+              </a>
+            </div>
+            <div class="ev ev-row" id="ev-aesop" data-type="proj">
+              <i class="mk mk-proj" aria-hidden="true"></i>
+              <a class="row" href="#work-aesop" data-slug="aesop" data-find="Project" data-title="Living Bloom for Aesop" data-calm=".2">
+                <span class="row-text"><span class="when">Feb to Apr 2026<i aria-hidden="true">·</i>L’Oréal Brandstorm, top 200</span>
+                  <span class="h3">Living Bloom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                  <span class="row-line">An AI-enabled, biomimetic diffuser concept for Aesop.</span></span>
+                <span class="thumb" aria-hidden="true" data-plate="aesop"><canvas class="dots"></canvas><canvas class="color"></canvas></span>
+              </a>
+            </div>
           </div>
-        </details>
-        <details class="role" id="exp-shopee" data-find="Internship" data-title="Generative AI product intern, Shopee">
-          <summary>
-            <span class="when">Jun to Sep 2025</span>
-            <span class="role-head"><span class="h3">Generative AI product intern</span><span class="role-org">Shopee, Marketing, Search and Advertising</span></span>
-            <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-          </summary>
-          <div class="role-more">
-            <ul class="dash">
-              <li>Saw that video covers won more clicks but reached only 16% of products because they were costly to make, and led an image-to-video (I2V) strategy to bring them to the long tail.</li>
-              <li>Set quality standards for subject consistency, stable motion, smooth loops and a strong first frame, keeping 95%+ of assets usable through automated and manual QC.</li>
-              <li>Ran controlled experiments across eight countries and two placements. In the Philippines “You may also like” placement, GMV per user rose 1.42% and ad revenue 0.33%, and it rolled out fully.</li>
-            </ul>
-            <p class="tools">Generative AI, experiments, e-commerce. Shanghai.</p>
+          <article class="ev ev-card" id="exp-shopee" data-type="intern" data-find="Internship" data-title="Generative AI product intern, Shopee">
+            <i class="mk mk-intern" aria-hidden="true"></i>
+            <div class="card" data-calm=".1">
+              <p class="when">Jun to Sep 2025<i aria-hidden="true">·</i>Shanghai</p>
+              <h3 class="h3">Generative AI product intern</h3>
+              <p class="org">Shopee, Marketing, Search and Advertising</p>
+              <p class="sum">Video covers won more clicks but reached only 16% of products. Led the image-to-video strategy that brought them to the long tail.</p>
+              <dl class="stats">
+                <div><dt>GMV per user in the Philippines</dt><dd>+1.42%</dd></div>
+                <div><dt>videos usable after QC</dt><dd>95%+</dd></div>
+                <div><dt>countries in the experiment</dt><dd>8</dd></div>
+              </dl>
+              <div class="details" id="exp-shopee-more">
+                <ul class="dash">
+                  <li>Saw that video covers won more clicks but reached only 16% of products because they were costly to make, and led an image-to-video (I2V) strategy to bring them to the long tail.</li>
+                  <li>Set quality standards for subject consistency, stable motion, smooth loops and a strong first frame, keeping 95%+ of assets usable through automated and manual QC.</li>
+                  <li>Ran controlled experiments across eight countries and two placements. In the Philippines “You may also like” placement, GMV per user rose 1.42% and ad revenue 0.33%, and it rolled out fully.</li>
+                </ul>
+              </div>
+              <footer class="card-foot"><span class="tags">Generative AI · Experiments · E-commerce</span><button class="more-btn" type="button" aria-expanded="false" aria-controls="exp-shopee-more"><span class="lbl">Details</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></footer>
+            </div>
+          </article>
+          <div class="school" role="group" aria-label="At Emory, 2021 to 2025">
+            <p class="br-label" aria-hidden="true">Emory <em>2021–25</em></p>
+            <article class="ev ev-card" id="exp-ctrip" data-type="intern" data-find="Internship" data-title="Data science intern, Ctrip">
+              <i class="mk mk-intern" aria-hidden="true"></i>
+              <div class="card" data-calm=".1">
+                <p class="when">Feb to Jun 2025<i aria-hidden="true">·</i>Shanghai</p>
+                <h3 class="h3">Data science intern</h3>
+                <p class="org">Ctrip, International Business Division</p>
+                <p class="sum">Built monitoring for how often customers contact support, and traced the spikes back to their causes.</p>
+                <dl class="stats">
+                  <div><dt>effort to look into anomalies</dt><dd>−70%</dd></div>
+                  <div><dt>contact rate after the disaster fix</dt><dd>−0.25 pt</dd></div>
+                  <div><dt>transfers between agents</dt><dd>−12%</dd></div>
+                </dl>
+                <div class="details" id="exp-ctrip-more">
+                  <ul class="dash">
+                    <li>Built SQL monitoring for the customer contact rate (CPO), with two-sigma alerts and drill-downs by reason, language and region. Investigating anomalies now takes 70% less effort.</li>
+                    <li>When the Myanmar earthquake pushed up contacts from Bangkok, traced 52% of them to unclear cancellation policies. A self-service cancellation entry for disasters cut CPO by 0.25 points.</li>
+                    <li>Made cancellation insurance easier to find and set up joint support for flight and hotel packages, cutting transfers between agents by 12%.</li>
+                  </ul>
+                </div>
+                <footer class="card-foot"><span class="tags">SQL · Dashboards · Root-cause analysis</span><button class="more-btn" type="button" aria-expanded="false" aria-controls="exp-ctrip-more"><span class="lbl">Details</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></footer>
+              </div>
+            </article>
+            <div class="more" id="more" data-calm=".2" hidden>
+              <button class="more-pill" id="moreBtn" type="button">See the full line <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+              <span class="more-note">4 more, back to 2021</span>
+            </div>
+            <div class="ev ev-row late" id="ev-nexus" data-type="proj">
+              <i class="mk mk-proj" aria-hidden="true"></i>
+              <a class="row" href="#work-nexus" data-slug="nexus" data-find="Project" data-title="Neighborhood Nexus" data-calm=".2">
+                <span class="row-text"><span class="when">Apr 2024<i aria-hidden="true">·</i>Computer vision</span>
+                  <span class="h3">Neighborhood Nexus <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                  <span class="row-line">Spotting Atlanta homes that need repair from aerial photos, so nonprofits can reach out first.</span></span>
+                <span class="thumb" aria-hidden="true" data-plate="nexus" data-mode="detect"><canvas class="dots"></canvas><canvas class="color"></canvas></span>
+              </a>
+            </div>
+            <div class="ev ev-row late" id="ev-emichat" data-type="proj">
+              <i class="mk mk-proj" aria-hidden="true"></i>
+              <a class="row" href="#work-emichat" data-slug="emichat" data-find="Project" data-title="EmiChat" data-calm=".2">
+                <span class="row-text"><span class="when">2024<i aria-hidden="true">·</i>AI chatbot</span>
+                  <span class="h3">EmiChat <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                  <span class="row-line">A 24/7 academic advisor for Emory students. Ask about courses, majors and requirements.</span></span>
+                <span class="thumb" aria-hidden="true" data-plate="emichat"><canvas class="dots"></canvas><canvas class="color"></canvas></span>
+              </a>
+            </div>
+            <article class="ev ev-card late" id="ev-kaggle" data-type="proj" data-slug="kaggle" data-find="Project" data-title="Kaggle competitions">
+              <i class="mk mk-proj" aria-hidden="true"></i>
+              <div class="card" data-calm=".1">
+                <p class="when">Nov 2022 to Oct 2023<i aria-hidden="true">·</i>Kaggle</p>
+                <h3 class="h3">Kaggle competitions</h3>
+                <p class="org">Recommendation and question answering</p>
+                <p class="sum">Two medals: ranking what shoppers click next, and answering hard science questions with retrieval.</p>
+                <ul class="medals">
+                  <li class="medal"><svg viewBox="0 0 26 34" aria-hidden="true"><defs><radialGradient id="mg-silver" cx="36%" cy="34%" r="72%"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".58" stop-color="#b9c3cc"/><stop offset="1" stop-color="#8a97a2"/></radialGradient></defs><path d="M6 0h6l3 11H9z" fill="#20beff"/><path d="M20 0h-6l-3 11h6z" fill="#167fb0"/><circle cx="13" cy="22" r="11" fill="url(#mg-silver)"/><circle cx="13" cy="22" r="7.6" fill="none" stroke="rgba(255,255,255,.5)"/></svg><b>Silver, top 4%</b><span>OTTO recommender · Word2Vec and LightGBM</span></li>
+                  <li class="medal"><svg viewBox="0 0 26 34" aria-hidden="true"><defs><radialGradient id="mg-bronze" cx="36%" cy="34%" r="72%"><stop offset="0" stop-color="#f7d6b0"/><stop offset=".58" stop-color="#c98a52"/><stop offset="1" stop-color="#92552a"/></radialGradient></defs><path d="M6 0h6l3 11H9z" fill="#20beff"/><path d="M20 0h-6l-3 11h6z" fill="#167fb0"/><circle cx="13" cy="22" r="11" fill="url(#mg-bronze)"/><circle cx="13" cy="22" r="7.6" fill="none" stroke="rgba(255,255,255,.5)"/></svg><b>Bronze, top 7%</b><span>LLM Science Exam · retrieval and DeBERTa-v3</span></li>
+                </ul>
+                <footer class="card-foot"><span class="tags">Python · Retrieval · Ranking</span><a class="more-btn" href="#work-kaggle">Read the write-up <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></footer>
+              </div>
+            </article>
           </div>
-        </details>
-        <details class="role" id="exp-ctrip" data-find="Internship" data-title="Data science intern, Ctrip">
-          <summary>
-            <span class="when">Feb to Jun 2025</span>
-            <span class="role-head"><span class="h3">Data science intern</span><span class="role-org">Ctrip, International Business Division</span></span>
-            <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-          </summary>
-          <div class="role-more">
-            <ul class="dash">
-              <li>Built SQL monitoring for the customer contact rate (CPO), with two-sigma alerts and drill-downs by reason, language and region. Investigating anomalies now takes 70% less effort.</li>
-              <li>When the Myanmar earthquake pushed up contacts from Bangkok, traced 52% of them to unclear cancellation policies. A self-service cancellation entry for disasters cut CPO by 0.25 points.</li>
-              <li>Made cancellation insurance easier to find and set up joint support for flight and hotel packages, cutting transfers between agents by 12%.</li>
-            </ul>
-            <p class="tools">SQL, dashboards, root-cause analysis. Shanghai.</p>
+          <div class="ev ev-row late" id="exp-creator" data-type="side">
+            <i class="mk mk-side" aria-hidden="true"></i>
+            <div class="row row-noimg" data-find="Creator" data-title="Content creator, Xiaohongshu and Douyin" data-calm=".2">
+              <span class="row-text"><span class="when">Since Mar 2021<i aria-hidden="true">·</i>Side work</span>
+                <span class="h3">Content creator</span>
+                <span class="row-line">Study-abroad and lifestyle vlogs on Xiaohongshu and Douyin for 20,000+ followers. The most popular passed 30,000 likes and saves.</span></span>
+            </div>
           </div>
-        </details>
-        <details class="role" id="exp-creator" data-find="Creator" data-title="Content creator, Xiaohongshu and Douyin">
-          <summary>
-            <span class="when">2021 to now</span>
-            <span class="role-head"><span class="h3">Content creator</span><span class="role-org">Xiaohongshu and Douyin</span></span>
-            <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-          </summary>
-          <div class="role-more">
-            <ul class="dash">
-              <li>Make study-abroad and lifestyle vlogs for 20,000+ followers, handling topics, filming, editing, publishing and analytics myself.</li>
-              <li>Typical posts get 500 to 600 likes; the most popular passed 30,000 likes and saves.</li>
-            </ul>
-            <p class="tools">Video, community, data. Ongoing.</p>
-          </div>
-        </details>
+        </div>
+        <div class="also" data-calm=".2">
+          <h3 class="h3">Also built</h3>
+          <ul class="things">
+            <li id="thing-tools" data-find="Build" data-title="Personal efficiency tools"><span class="thing-name">Personal efficiency tools</span><span class="thing-line">Small tools that save me a few minutes every day.</span></li>
+            <li id="thing-trip" data-find="Build" data-title="Trip budget planner"><span class="thing-name">Trip budget planner</span><span class="thing-line">Add plans to a trip and keep the budget in view.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -478,61 +749,38 @@ html.case-open .gauge{opacity:0}
     <p class="band-text" data-calm=".3"><span class="band-m">200 m</span><span>Below here, sunlight fades.</span></p>
   </div>
 
-  <section id="projects" class="zone" data-ink="light" data-anchor="400" aria-labelledby="workTitle">
+  <section id="pond" class="zone pond" data-ink="light" data-anchor="400" aria-labelledby="pondTitle">
     <div class="wrap">
-      <header class="zone-head wide" data-calm=".28">
-        <h2 id="workTitle" class="h2">Selected projects</h2>
-        <p><span class="hint-mouse">Every image down here is drawn in dots. Hover one to bring it up to the light.</span><span class="hint-touch">Every image down here is drawn in dots. They surface as you reach them.</span></p>
+      <header class="pond-head" id="pondHead" data-calm=".28">
+        <h2 id="pondTitle" class="h2">The pond</h2>
+        <p>Every fish is a place I’d send a friend to eat. Drop the hook and see what bites.</p>
       </header>
-      <div class="work-grid">
-        <a class="work work-lead" href="#work-pipkeep" data-slug="pipkeep" data-find="Project" data-title="PipKeep">
-          <figure class="thumb" data-plate="pipkeep" data-mode="ui" data-calm="0"><canvas class="dots"></canvas><canvas class="color"></canvas></figure>
-          <div class="work-text" data-calm=".28">
-            <h3 class="h3 work-title">PipKeep</h3>
-            <p>Save the places friends recommend, with their original message. AI pulls out the details, so you can find them again later.</p>
-            <p class="work-meta"><span>2026</span><span>Live web app</span><span>Next.js, Claude</span></p>
+      <div class="game" id="game" data-calm="0">
+        <canvas class="pond-art" id="pondArt" width="240" height="120" tabindex="0" role="button" aria-label="Drop the hook in the pond" aria-describedby="pondHint"></canvas>
+        <div class="hud">
+          <span class="px-chip"><canvas id="hudFish" aria-hidden="true"></canvas><span id="caughtN">0 caught</span></span>
+          <button class="px-btn" id="tackleBtn" type="button" aria-haspopup="dialog" aria-controls="tbox"><canvas id="boxIco" aria-hidden="true"></canvas>Tackle box</button>
+        </div>
+        <p class="hint" id="pondHint"><span class="hint-mouse">Click the water to drop your hook</span><span class="hint-touch">Tap the water to drop your hook</span></p>
+        <article class="catch" id="catch" tabindex="-1" aria-labelledby="catchName" hidden>
+          <span class="sample" hidden>Sample data</span>
+          <div class="catch-head">
+            <canvas id="catchFish" aria-hidden="true"></canvas>
+            <div><p class="kicker" id="catchKicker">Caught one!</p><p class="species" id="catchSpecies"></p></div>
           </div>
-        </a>
-        <a class="work" href="#work-aesop" data-slug="aesop" data-find="Project" data-title="Living Bloom for Aesop">
-          <figure class="thumb" data-plate="aesop" data-calm="0"><canvas class="dots"></canvas><canvas class="color"></canvas></figure>
-          <div class="work-text" data-calm=".28">
-            <h3 class="h3 work-title">Living Bloom</h3>
-            <p>An AI-enabled, biomimetic diffuser concept for Aesop. Top 200 in L’Oréal Brandstorm.</p>
-            <p class="work-meta"><span>2026</span><span>Product concept</span><span>Business case</span></p>
+          <h3 id="catchName"></h3>
+          <p class="meta" id="catchMeta"></p>
+          <dl>
+            <div id="catchWhyRow"><dt>Why</dt><dd id="catchWhy"></dd></div>
+          </dl>
+          <div class="catch-actions">
+            <a class="px-btn" id="catchMap" href="#" target="_blank" rel="noopener">Open in Maps</a>
+            <button class="px-btn px-ghost" id="castAgain" type="button">Cast again</button>
           </div>
-        </a>
-        <a class="work" href="#work-emichat" data-slug="emichat" data-find="Project" data-title="EmiChat">
-          <figure class="thumb" data-plate="emichat" data-calm="0"><canvas class="dots"></canvas><canvas class="color"></canvas></figure>
-          <div class="work-text" data-calm=".28">
-            <h3 class="h3 work-title">EmiChat</h3>
-            <p>A 24/7 academic advisor for Emory students. Ask about courses, majors and requirements any time.</p>
-            <p class="work-meta"><span>2024</span><span>AI chatbot</span><span>GPT-4 Turbo</span></p>
-          </div>
-        </a>
-        <a class="work" href="#work-nexus" data-slug="nexus" data-find="Project" data-title="Neighborhood Nexus">
-          <figure class="thumb" data-plate="nexus" data-mode="detect" data-calm="0"><canvas class="dots"></canvas><canvas class="color"></canvas></figure>
-          <div class="work-text" data-calm=".28">
-            <h3 class="h3 work-title">Neighborhood Nexus</h3>
-            <p>Spotting Atlanta homes that need repair from aerial photos, so local nonprofits can reach out first.</p>
-            <p class="work-meta"><span>2024</span><span>Computer vision</span><span>YOLOv8, ResNet</span></p>
-          </div>
-        </a>
-        <a class="work" href="#work-kaggle" data-slug="kaggle" data-find="Project" data-title="Kaggle competitions">
-          <figure class="thumb" data-plate="kaggle" data-calm="0"><canvas class="dots"></canvas><canvas class="color"></canvas></figure>
-          <div class="work-text" data-calm=".28">
-            <h3 class="h3 work-title">Kaggle competitions</h3>
-            <p>A silver medal in the OTTO recommender challenge (top 4%) and a bronze in LLM Science Exam (top 7%).</p>
-            <p class="work-meta"><span>2022 to 2023</span><span>Machine learning</span><span>Python</span></p>
-          </div>
-        </a>
+        </article>
       </div>
-      <div class="small-things" data-calm=".2">
-        <h3 class="h3">Also built</h3>
-        <ul class="things">
-          <li id="thing-tools" data-find="Build" data-title="Personal efficiency tools"><span class="thing-name">Personal efficiency tools</span><span class="thing-line">Small tools that save me a few minutes every day.</span></li>
-          <li id="thing-trip" data-find="Build" data-title="Trip budget planner"><span class="thing-name">Trip budget planner</span><span class="thing-line">Add plans to a trip and keep the budget in view.</span></li>
-        </ul>
-      </div>
+      <p class="pond-none">The pond needs JavaScript to draw its fish.</p>
+      <p class="pond-foot" id="pondFoot" data-calm=".28"><span>Know a place I should try? <a href="mailto:yunnie0817@outlook.com?subject=A%20place%20for%20your%20pond">Tell me</a></span></p>
     </div>
   </section>
 
@@ -578,6 +826,20 @@ html.case-open .gauge{opacity:0}
   </div>
 </div>
 
+<dialog class="tbox" id="tbox" data-ink="light" aria-labelledby="tboxTitle">
+  <span class="sample" hidden>Sample data</span>
+  <div class="tbox-head">
+    <div>
+      <h2 class="tbox-title" id="tboxTitle"><canvas id="boxIco2" aria-hidden="true"></canvas>Tackle box</h2>
+      <p class="tbox-sub" id="tboxSub">Every place in the pond, sorted by country. Pick a fish or a name.</p>
+    </div>
+    <button class="px-btn px-ghost px-x" id="tboxClose" type="button" aria-label="Close the tackle box"><svg viewBox="0 0 7 7" aria-hidden="true"><path d="M0 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM2 4h1v1h-1zM5 5h1v1h-1zM1 5h1v1h-1zM6 6h1v1h-1zM0 6h1v1h-1z"/></svg></button>
+  </div>
+  <div class="craves" id="craves" role="group" aria-label="What are you craving?"></div>
+  <div class="tanks" id="tanks"></div>
+  <p class="tbox-foot">Gold fish are my favorites. Know a place I should try? <a href="mailto:yunnie0817@outlook.com?subject=A%20place%20for%20your%20pond">Tell me</a></p>
+</dialog>
+
 <div class="gauge" id="gauge" data-ink="dark" aria-hidden="true">
   <div class="gauge-line"></div>
   <span class="tick" style="--p:0">0</span>
@@ -597,6 +859,245 @@ html.case-open .gauge{opacity:0}
 </div>
 <div class="toast glass-hi" id="toast" data-ink="dark" role="status" aria-live="polite"><span class="bubbles" aria-hidden="true"><i></i><i></i><i></i></span><span id="toastText"></span></div>
 
+<script type="application/json" id="pondData">{
+ "countries": [
+  {
+   "id": "CN",
+   "name": "China"
+  },
+  {
+   "id": "US",
+   "name": "USA"
+  },
+  {
+   "id": "JP",
+   "name": "Japan"
+  },
+  {
+   "id": "PE",
+   "name": "Peru"
+  }
+ ],
+ "categories": [
+  {
+   "id": "japanese",
+   "name": "Japanese",
+   "kind": "salmon"
+  },
+  {
+   "id": "italian",
+   "name": "Italian",
+   "kind": "snapper",
+   "fish": "Tomato snapper"
+  },
+  {
+   "id": "brunch",
+   "name": "Brunch",
+   "kind": "sunfish"
+  },
+  {
+   "id": "korean",
+   "name": "Korean",
+   "kind": "catfish",
+   "fish": "Kimchi catfish"
+  },
+  {
+   "id": "asian",
+   "name": "Thai & Yunnan",
+   "kind": "eel"
+  },
+  {
+   "id": "fine",
+   "name": "Fine dining",
+   "kind": "koi"
+  },
+  {
+   "id": "bar",
+   "name": "Cocktails",
+   "kind": "puffer",
+   "fish": "Tipsy puffer"
+  }
+ ],
+ "places": [
+  {
+   "name": "Sushi Tang",
+   "local": "鮨棠",
+   "cat": "japanese",
+   "country": "CN",
+   "city": "Shanghai",
+   "why": "I don’t even like raw fish, and there wasn’t one piece I didn’t love. The friendliest first omakase, and nothing at its price comes close.",
+   "map": "https://www.amap.com/search?query=%E9%AE%A8%E6%A3%A0&city=310000",
+   "fav": true
+  },
+  {
+   "name": "Sober Airways",
+   "cat": "bar",
+   "country": "CN",
+   "city": "Shanghai",
+   "why": "Seven countries, seven courses, seven cocktails, each with its own soundtrack. Korea turned into a nightclub. Every dish felt true to its country; only the basil cocktail let me down.",
+   "map": "https://www.amap.com/search?query=Sober%20Company&city=310000",
+   "fav": true
+  },
+  {
+   "name": "Sushi Sihai",
+   "local": "寿司四海",
+   "cat": "japanese",
+   "country": "CN",
+   "city": "Shanghai",
+   "why": "Not flashy, just honest, fresh sushi worth every yuan. The chef kept asking if we wanted one more piece.",
+   "map": "https://www.amap.com/search?query=%E5%AF%BF%E5%8F%B8%E5%9B%9B%E6%B5%B7&city=310000"
+  },
+  {
+   "name": "Fumée",
+   "local": "拂鸣",
+   "cat": "fine",
+   "country": "CN",
+   "city": "Shenzhen",
+   "why": "I never understood judging a dish by its balance until Fumée. Every plate was just right, and I finally fell for mountain pepper.",
+   "map": "https://www.amap.com/search?query=%E6%8B%82%E9%B8%A3&city=440300"
+  },
+  {
+   "name": "Sushi Song",
+   "local": "寿司宋",
+   "cat": "japanese",
+   "country": "CN",
+   "city": "Shenzhen",
+   "why": "Huge slices of fish and appetizers that never miss. They even added a free piece of tuna. I’m coming back for my birthday.",
+   "map": "https://www.amap.com/search?query=%E5%AF%BF%E5%8F%B8%E5%AE%8B&city=440300"
+  },
+  {
+   "name": "Below Sea Level",
+   "local": "负海拔台所",
+   "cat": "japanese",
+   "country": "CN",
+   "city": "Shenzhen",
+   "why": "The best soup curry I’ve found: tender chicken, a juicy hamburg steak, and a cozy room straight out of a Japanese drama.",
+   "map": "https://www.amap.com/search?query=%E8%B4%9F%E6%B5%B7%E6%8B%94%E5%8F%B0%E6%89%80&city=440300"
+  },
+  {
+   "name": "Xiaoshi Omakase",
+   "local": "小十 omakase",
+   "cat": "japanese",
+   "country": "CN",
+   "city": "Shenzhen",
+   "why": "Great omakase for the price: sweet Dalian uni and well-handled fish. Perfect for a Friday after work, with a beer.",
+   "map": "https://www.amap.com/search?query=%E5%B0%8F%E5%8D%81omakase&city=440300"
+  },
+  {
+   "name": "Sushi Wujie",
+   "local": "鮨无界",
+   "cat": "japanese",
+   "country": "CN",
+   "city": "Nanjing",
+   "why": "All-you-can-eat sushi, 20 pieces and counting. The uni is sweet, but plates come fast and pile up. Bring your hungriest friend.",
+   "map": "https://www.amap.com/search?query=%E9%AE%A8%E6%97%A0%E7%95%8C&city=320100"
+  },
+  {
+   "name": "Tunamaki",
+   "cat": "japanese",
+   "country": "CN",
+   "city": "Changzhou",
+   "why": "Sashimi and cooked dishes, so it works for friends who skip raw fish. The whole aged sea bream, served two ways, is a must.",
+   "map": "https://www.amap.com/search?query=Tunamaki&city=320400"
+  },
+  {
+   "name": "Umeko",
+   "cat": "japanese",
+   "country": "US",
+   "city": "New York",
+   "why": "A chirashi don you turn into your own hand rolls, with nori and three seasonings. So fun, and so good. Get the cucumber tea.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Umeko%2C%2063%20Downing%20St%2C%20New%20York%2C%20NY%2010014",
+   "fav": true
+  },
+  {
+   "name": "Tamayura",
+   "cat": "japanese",
+   "country": "US",
+   "city": "New York",
+   "why": "Come for the donburi: smoked wagyu, roe and uni over rice. The rest was by the book, and the black sugar ice cream was a sweet finish.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tamayura%2C%204%20E%2043rd%20St%2C%20New%20York%2C%20NY%2010017"
+  },
+  {
+   "name": "Obelix",
+   "cat": "brunch",
+   "country": "US",
+   "city": "Chicago",
+   "why": "Six of us, eight dishes, one verdict: the best French brunch I’ve had. Five fish. They could cook duck a hundred ways blindfolded.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Obelix%2C%20700%20N%20Sedgwick%20St%2C%20Chicago%2C%20IL%2060654",
+   "fav": true
+  },
+  {
+   "name": "Giordano’s",
+   "cat": "italian",
+   "country": "US",
+   "city": "Chicago",
+   "why": "No one can say no to deep dish. One slice fills you up, and the wait runs about 40 minutes, but it’s worth one meal in Chicago.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Giordano%E2%80%99s%2C%20130%20E%20Randolph%20St%2C%20Chicago%2C%20IL%2060601"
+  },
+  {
+   "name": "Siamo Napoli",
+   "cat": "italian",
+   "country": "US",
+   "city": "San Diego",
+   "why": "Really, really good Italian with no misses. Crispy calamari, and get the tomato gnocchi: chewy, cheesy, perfect.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Siamo%20Napoli%2C%203959%2030th%20St%2C%20San%20Diego%2C%20CA%2092104"
+  },
+  {
+   "name": "Blue Whale",
+   "cat": "brunch",
+   "country": "US",
+   "city": "La Jolla",
+   "region": "San Diego",
+   "why": "A breezy brunch in La Jolla. The crying tiger ribeye is a must: the steak gets 100 points, the fries 10,000. Go before noon.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Blue%20Whale%2C%20834%20Kline%20St%2C%20La%20Jolla%2C%20CA%2092037"
+  },
+  {
+   "name": "Woomiok",
+   "cat": "korean",
+   "country": "US",
+   "city": "San Diego",
+   "why": "Braised short ribs plus a seafood pancake: 1 + 1 > 2. The best pair I’ve had outside Jang Su Jang.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Woomiok%2C%203860%20Convoy%20St%2C%20San%20Diego%2C%20CA%2092111"
+  },
+  {
+   "name": "VeLa Brunch & Thai",
+   "cat": "asian",
+   "country": "US",
+   "city": "San Jose",
+   "region": "Bay Area",
+   "why": "Thai food as pretty as it is good. The duck curry is sweet and rich, and the dessert platter is a must: get the pandan ice cream.",
+   "map": "https://www.google.com/maps/search/?api=1&query=VeLa%20Brunch%20%26%20Thai%2C%20346%20E%20William%20St%2C%20San%20Jose%2C%20CA%2095112"
+  },
+  {
+   "name": "Jun Bistro",
+   "local": "菌出云南",
+   "cat": "asian",
+   "country": "US",
+   "city": "Milpitas",
+   "region": "Bay Area",
+   "why": "A Yunnan spot that hits the craving. If you love mushrooms, the truffle wild mushroom beef rice gets five fish from me, and it feeds three.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Jun%20Bistro%2C%20290%20Barber%20Ct%2C%20Milpitas%2C%20CA%2095035"
+  },
+  {
+   "name": "The Village Pub",
+   "cat": "fine",
+   "country": "US",
+   "city": "Woodside",
+   "region": "Bay Area",
+   "why": "Fine dining near Menlo Park with great service and a room made for photos. Perfect for dates and celebrations, though it gets loud.",
+   "map": "https://www.google.com/maps/search/?api=1&query=The%20Village%20Pub%2C%202967%20Woodside%20Rd%2C%20Woodside%2C%20CA%2094062"
+  },
+  {
+   "name": "Kunjip Tofu",
+   "cat": "korean",
+   "country": "US",
+   "city": "Mountain View",
+   "region": "Bay Area",
+   "why": "Great appetizers and a really good spicy tofu soup. Skip the sweet bibimbap, and keep refilling the quail eggs.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Kunjip%20Tofu%2C%201962%20El%20Camino%20Real%2C%20Mountain%20View%2C%20CA%2094040"
+  }
+ ]
+}</script>
 <script>
 (() => {
 'use strict';
@@ -626,9 +1127,9 @@ const STR = {
   copyFail: 'Copying is blocked here, so the address is selected for you.',
   caught: 'Got one. Let go and it swims off.',
   empty: q => `Nothing matches “${q}”. Try a tool like “SQL” or a year like “2025”.`,
-  back: 'Back to projects', next: 'Next project',
-  kinds: { Project: 'Project', Internship: 'Internship', Creator: 'Side work', Education: 'Education', Skill: 'Skill', Build: 'Small build', Contact: 'Contact', Section: 'Section' },
-  jumps: ['Selected projects', 'Experience', 'Education', 'Email and links']
+  back: 'Back to the timeline', next: 'Next project',
+  kinds: { Project: 'Project', Internship: 'Internship', Creator: 'Side work', Education: 'Education', Skill: 'Skill', Build: 'Small build', Contact: 'Contact', Section: 'Section', Place: 'In the pond' },
+  jumps: ['Experience', 'The pond', 'Education', 'Email and links']
 };
 const t = k => STR[k];
 
@@ -651,14 +1152,6 @@ const WORK = [
       ['The insight', 'In China’s fragrance market, Gen Z and millennial buyers use scent for mood, for small rituals at home, and to feel like themselves. We built the concept around those three needs.'],
       ['What we designed', 'Living Bloom, a diffuser that combines AI, a biomimetic structure and response to its surroundings. Around it we planned an online-to-offline journey, membership repurchases and sustainable refills.'],
       ['Result', 'Our team reached the Top 200 of L’Oréal Brandstorm.']] },
-  { slug: 'emichat',
-    title: 'EmiChat', line: 'A 24/7 academic advisor for Emory students. Ask about courses, majors and requirements any time.',
-    alt: 'Illustration: a chat window where a student asks a question and EmiChat answers with two course cards',
-    facts: [['Year', '2024'], ['Team', 'Serena Zhou, Jason Zhang and me'], ['Course', 'QTM/CS/LING 329, Computational Linguistics, Emory'], ['Tools', 'Python, OpenAI API, GPT-4 Turbo']],
-    story: [
-      ['The problem', 'Course information at Emory is spread out, the same simple questions get asked again and again, and picking courses often takes trial and error. New and transfer students, students changing majors and students graduating early each need different answers.'],
-      ['The plan', 'Crawl Emory’s Course Atlas, test system prompts until the answers hold up, connect it all to OpenAI’s API with Python, and put a simple web page on top. We checked feasibility first: the atlas needs no login, and GPT-4 Turbo’s 128k context window and pricing fit a student project.'],
-      ['An example', 'A student needs one course that counts for both a music major category and a writing requirement. EmiChat asks for the courses they have taken, and accepts a screenshot, then suggests two that fit and warns that both have registration restrictions.']] },
   { slug: 'nexus', mode: 'detect',
     title: 'Neighborhood Nexus', line: 'Spotting Atlanta homes that need repair from aerial photos, so local nonprofits can reach out first.',
     alt: 'Aerial photo of an Atlanta neighborhood with each detected rooftop outlined in blue',
@@ -667,6 +1160,14 @@ const WORK = [
       ['The problem', 'When homeowners fall behind on upkeep, often because of repair costs, low income or property taxes, homes lose value and living conditions get worse. It hits elderly, minority and historically disadvantaged homeowners hardest. Nonprofits that could help have to wait for requests or drive around looking.'],
       ['What we built', 'A pipeline that pulls an overhead NAIP image for any tax parcel through Google Earth Engine, starting with Fulton County’s 360,000 parcels. YOLOv8 finds the roofs, Segment Anything cuts them out, and a ResNet-18 classifier, trained on about 300 hand-labelled homes drawn from Atlanta complaint records, says whether the roof looks damaged.'],
       ['Results', 'Roof detection reached about 80% on single, high-resolution roofs and 60% on busier images, and the damage classifier about 70% accuracy. Both models are cheap and quick: given coordinates, they tell within minutes whether a parcel has a roof and whether it looks damaged. Next steps: sharper imagery, more features and socio-economic data, and an online lookup tool.']] },
+  { slug: 'emichat',
+    title: 'EmiChat', line: 'A 24/7 academic advisor for Emory students. Ask about courses, majors and requirements any time.',
+    alt: 'Illustration: a chat window where a student asks a question and EmiChat answers with two course cards',
+    facts: [['Year', '2024'], ['Team', 'Serena Zhou, Jason Zhang and me'], ['Course', 'QTM/CS/LING 329, Computational Linguistics, Emory'], ['Tools', 'Python, OpenAI API, GPT-4 Turbo']],
+    story: [
+      ['The problem', 'Course information at Emory is spread out, the same simple questions get asked again and again, and picking courses often takes trial and error. New and transfer students, students changing majors and students graduating early each need different answers.'],
+      ['The plan', 'Crawl Emory’s Course Atlas, test system prompts until the answers hold up, connect it all to OpenAI’s API with Python, and put a simple web page on top. We checked feasibility first: the atlas needs no login, and GPT-4 Turbo’s 128k context window and pricing fit a student project.'],
+      ['An example', 'A student needs one course that counts for both a music major category and a writing requirement. EmiChat asks for the courses they have taken, and accepts a screenshot, then suggests two that fit and warns that both have registration restrictions.']] },
   { slug: 'kaggle',
     title: 'Kaggle competitions', line: 'A silver medal in the OTTO recommender challenge (top 4%) and a bronze in LLM Science Exam (top 7%).',
     alt: 'Illustration: retrieved passages feeding a ranked list of answers, with two medals',
@@ -699,13 +1200,14 @@ function palAt(m, key) {
 /* ---------------- depth: where each part of the page sits in the water ---------------- */
 const water = $('#water'), main = $('#dive');
 let anchors = [], docH = 0, secTops = [];
-const SECTIONS = ['about', 'education', 'experience', 'projects', 'contact'];
+const SECTIONS = ['about', 'education', 'experience', 'pond', 'contact'];
 function measure() {
   const sy = scrollY;
   anchors = $$('[data-anchor]', main).map(el => ({ y: el.getBoundingClientRect().top + sy, m: +el.dataset.anchor })).sort((a, b) => a.y - b.y);
   docH = Math.ceil(main.getBoundingClientRect().bottom + sy);
   anchors.push({ y: docH, m: 1200 });
-  secTops = SECTIONS.map(id => { const el = document.getElementById(id); return { id, y: el ? el.getBoundingClientRect().top + sy : 0 }; });
+  secTops = SECTIONS.map(id => document.getElementById(id)).filter(el => el && !el.hidden).map(el => ({ id: el.id, y: el.getBoundingClientRect().top + sy }));
+  layoutLine();
   paintWater();
   calmDirty = true;
 }
@@ -747,6 +1249,7 @@ let creatures = [], particles = [], ripples = [], crumbs = [], bubbles = [];
 const pointer = { x: -9999, y: -9999, on: false, speed: 0, t: 0, movedAt: -1e9, overWater: false };
 let dragFish = null, caughtOnce = false, hoverOn = false, lastPType = 'mouse', justDragged = false;
 let lastScroll = scrollY, scrollV = 0, viewDepth = 0, running = false, paused = false, rafId = 0, last = 0;
+let Pond = null;
 let caseOpen = false, caseIndex = -1, stillZone = -1, popTimer = 0, whaleAt = -1e9;
 const band200 = $('#band-200');
 
@@ -1331,7 +1834,7 @@ function updateChrome() {
   const probe = scrollY + H * 0.38;
   let id = 'about';
   for (const s of secTops) if (probe >= s.y) id = s.id;
-  setActiveNav(caseOpen ? 'projects' : id);
+  setActiveNav(caseOpen ? 'experience' : id);
 }
 
 /* ---------------- navigation ---------------- */
@@ -1575,7 +2078,7 @@ const thumbRO = 'ResizeObserver' in window ? new ResizeObserver(es => { for (con
 function renderThumbs() { $$('.thumb').forEach(renderThumb); }
 function surface(fig, x, y) { fig.style.setProperty('--x', x); fig.style.setProperty('--y', y); fig.classList.add('is-up'); }
 function bindSurfacing(scope) {
-  $$('.work, .portrait', scope).forEach(el => {
+  $$('.row, .portrait', scope).forEach(el => {
     const fig = el.classList.contains('thumb') ? el : $('.thumb', el);
     if (!fig) return;
     el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; const r = fig.getBoundingClientRect(); surface(fig, ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); });
@@ -1595,12 +2098,12 @@ function buildIndex() {
   INDEX = $$('[data-find]').map(el => {
     const w = WORK.find(x => x.slug === el.dataset.slug);
     const x = w || null;
-    const text = (el.textContent + (x ? ` ${x.line} ${x.facts.map(f => f[1]).join(' ')}` : '')).replace(/\s+/g, ' ').trim().toLowerCase();
+    const text = (el.textContent + ' ' + (el.dataset.text || '') + (x ? ` ${x.line} ${x.facts.map(f => f[1]).join(' ')}` : '')).replace(/\s+/g, ' ').trim().toLowerCase();
     const title = el.dataset.title || el.textContent.trim().slice(0, 60);
     return { el, kind: el.dataset.find, title, tl: title.toLowerCase(), text };
   });
 }
-const JUMP_GO = ['#projects', '#experience', '#education', '#contact'];
+const JUMP_GO = ['#experience', '#pond', '#education', '#contact'];
 function search(q) {
   const toks = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
   for (const it of INDEX) {
@@ -1626,11 +2129,14 @@ function goTo(target) {
   const el = target.el;
   if (el.dataset.slug) { location.hash = 'work-' + el.dataset.slug; return; }
   if (caseOpen) closeCase('');
-  if (el.tagName === 'DETAILS') el.open = true;
+  if (el.dataset.place != null) { if (Pond) Pond.find(+el.dataset.place); return; }
+  revealEntry(el);
+  const isCard = el.classList.contains('ev-card'), fl = isCard ? $('.card', el) : el;
+  if (isCard) setCard(el, true);
   el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-  el.classList.remove('flash');
-  void el.offsetWidth;
-  el.classList.add('flash');
+  fl.classList.remove('flash');
+  void fl.offsetWidth;
+  fl.classList.add('flash');
 }
 function makeSeek(input, list, opt) {
   let items = [], active = -1;
@@ -1683,10 +2189,12 @@ paletteEl.addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefau
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
 $('#seekKbd').textContent = isMac ? '⌘K' : 'Ctrl K';
 addEventListener('keydown', e => {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (paletteEl.hidden) openPalette(); else closePalette(); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (Pond && Pond.boxOpen) return; if (paletteEl.hidden) openPalette(); else closePalette(); return; }
   if (e.key === 'Escape') {
+    if (Pond && Pond.boxOpen) return;
     if (!paletteEl.hidden) { e.preventDefault(); closePalette(); }
-    else if (caseOpen) { e.preventDefault(); closeCase('projects', true); }
+    else if (caseOpen) { e.preventDefault(); closeCase('experience', true); }
+    else if (Pond && Pond.closeCard()) e.preventDefault();
     else closeMenu();
   }
 });
@@ -1697,7 +2205,7 @@ let caseReturn = { y: 0, slug: '' };
 function caseHTML(i) {
   const x = WORK[i], next = WORK[(i + 1) % WORK.length];
   const links = x.links ? `<p class="case-links">${x.links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a>`).join('')}</p>` : '';
-  return `<a class="case-back" href="#projects" id="caseBack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(t('back'))}</a>
+  return `<a class="case-back" href="#experience" id="caseBack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(t('back'))}</a>
 <header class="case-head"><h2 class="case-title" id="caseTitle" tabindex="-1">${esc(x.title)}</h2><p class="case-line">${esc(x.line)}</p>${links}</header>
 <figure class="thumb case-fig" data-plate="${esc(x.fig || x.slug)}"${x.mode ? ` data-mode="${esc(x.mode)}"` : ''} role="img" aria-label="${esc(x.alt)}"><canvas class="dots"></canvas><canvas class="color"></canvas></figure>
 <dl class="facts">${x.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -1710,16 +2218,18 @@ function renderCase(i, focus) {
   if (thumbRO) thumbRO.observe(fig);
   renderThumb(fig);
   setTimeout(() => surface(fig, '50%', '62%'), reduced || !focus ? 0 : 450);
-  $('#caseBack').addEventListener('click', e => { e.preventDefault(); closeCase('projects', true); });
+  $('#caseBack').addEventListener('click', e => { e.preventDefault(); closeCase('experience', true); });
   if (focus) $('#caseTitle').focus({ preventScroll: true });
 }
 function openCase(i) {
   const w = WORK[i];
   if (!caseOpen) {
-    const card = $(`.work[data-slug="${w.slug}"]`);
-    const fromLoad = scrollY < 10 && card;
-    caseReturn = { y: fromLoad ? card.getBoundingClientRect().top + scrollY - 140 : scrollY, slug: w.slug };
+    const entry = $(`#experience [data-slug="${w.slug}"]`);
+    if (entry) revealEntry(entry);
+    const fromLoad = scrollY < 10 && entry;
+    caseReturn = { y: fromLoad ? entry.getBoundingClientRect().top + scrollY - 140 : scrollY, slug: w.slug };
   }
+  if (Pond) Pond.closeCard();
   endDrag();
   setHover(false);
   caseOpen = true;
@@ -1733,6 +2243,7 @@ function openCase(i) {
   renderCase(i, true);
   calmDirty = true;
   requestStill();
+  if (Pond) Pond.sync();
 }
 function closeCase(h, push) {
   if (!caseOpen) return;
@@ -1741,17 +2252,18 @@ function closeCase(h, push) {
   caseEl.hidden = true;
   main.inert = false;
   root.classList.remove('case-open');
-  if (push) setHash('#projects', true);
-  const target = h && h !== 'projects' ? document.getElementById(h) : null;
+  if (push) setHash('#experience', true);
+  const target = h && h !== 'experience' ? document.getElementById(h) : null;
   if (target) target.scrollIntoView({ block: 'start' });
   else {
     window.scrollTo({ top: caseReturn.y, behavior: 'instant' });
-    const card = $(`.work[data-slug="${caseReturn.slug}"]`);
-    if (card) card.focus({ preventScroll: true });
+    const back = $(`#experience a[href="#work-${caseReturn.slug}"]`);
+    if (back) back.focus({ preventScroll: true });
   }
   lastScroll = scrollY;
   calmDirty = true;
   requestStill();
+  if (Pond) Pond.sync();
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -1773,12 +2285,13 @@ function setMotion(on, save) {
   if (save) store.set('ocean-motion', on ? 'on' : 'off');
   motionUI();
   if (on) startLoop(); else { endDrag(); setHover(false); stopLoop(); }
+  if (Pond) Pond.sync();
 }
 motionBtn.addEventListener('click', () => setMotion(paused, true));
 let warmT = 0;
 dockEl.addEventListener('pointerover', e => { if (e.target.closest('[data-tip]') && !dockEl.classList.contains('warm')) { clearTimeout(warmT); warmT = setTimeout(() => dockEl.classList.add('warm'), 450); } });
 dockEl.addEventListener('pointerleave', () => { clearTimeout(warmT); dockEl.classList.remove('warm'); });
-if (mqReduce.addEventListener) mqReduce.addEventListener('change', e => { reduced = e.matches; if (reduced && !store.get('ocean-motion')) setMotion(false, false); });
+if (mqReduce.addEventListener) mqReduce.addEventListener('change', e => { reduced = e.matches; if (reduced && !store.get('ocean-motion')) setMotion(false, false); if (Pond) Pond.sync(); });
 
 /* ---------------- contact ---------------- */
 const toastText = $('#toastText');
@@ -1797,7 +2310,7 @@ function tickClock() {
 }
 
 /* ---------------- pointer: feed the fish, or catch one ---------------- */
-const openWater = el => !!el && !!el.closest && !el.closest('a,button,input,summary,label,details,.panel,.thumb,.pill,.dock,.palette,.seek,.case,.toast,[data-calm]');
+const openWater = el => !!el && !!el.closest && !el.closest('a,button,input,summary,label,details,dialog,.panel,.thumb,.pill,.dock,.palette,.seek,.case,.toast,[data-calm]');
 function fishAt(x, y) {
   let best = null, bd = Infinity;
   for (const c of creatures) {
@@ -1865,9 +2378,938 @@ addEventListener('click', e => {
 });
 document.addEventListener('selectstart', e => { if (dragFish) e.preventDefault(); });
 
+/* ---------------- experience: filters, the full line and the details ---------------- */
+const tlEl = $('#tl'), moreBox = $('#more'), chipEls = $$('#chips .chip'), flLayer = $('#flLayer');
+let tlFilter = 'all', tlFull = false;
+function applyTimeline() {
+  if (!tlEl) return;
+  $$('.ev', tlEl).forEach(ev => {
+    const typeOk = tlFilter === 'all' || ev.dataset.type === tlFilter;
+    const lateOk = !ev.classList.contains('late') || tlFull || tlFilter !== 'all';
+    ev.hidden = !(typeOk && lateOk);
+  });
+  const short = tlFilter === 'all' && !tlFull;
+  if (moreBox) moreBox.hidden = !short;
+  $$('.school', tlEl).forEach(s => { s.hidden = !$$('.ev', s).some(e => !e.hidden); s.classList.toggle('cut', short && !!$('.more', s)); });
+  chipEls.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === tlFilter)));
+}
+/* an entry the visitor asked for (from search, or a story's back link) has to be on the line */
+function revealEntry(el) {
+  const ev = el && el.closest && el.closest('.ev');
+  if (!ev || !ev.hidden) return false;
+  tlFilter = 'all';
+  tlFull = true;
+  applyTimeline();
+  return true;
+}
+function setCard(card, open) {
+  const btn = $('button.more-btn', card), more = $('.details', card);
+  if (!btn || !more) return;
+  more.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  $('.lbl', btn).textContent = open ? 'Less' : 'Details';
+}
+if (tlEl) {
+  $$('.card .details', tlEl).forEach(d => { d.hidden = true; });
+  $$('button.more-btn', tlEl).forEach(b => b.addEventListener('click', () => setCard(b.closest('.ev'), b.getAttribute('aria-expanded') !== 'true')));
+  chipEls.forEach(c => c.addEventListener('click', () => { tlFilter = c.dataset.filter; applyTimeline(); }));
+  const moreBtn = $('#moreBtn');
+  if (moreBtn) moreBtn.addEventListener('click', () => {
+    tlFull = true;
+    applyTimeline();
+    const first = $('.ev.late:not([hidden])', tlEl);
+    const f = first && ($('a', first) || $('button', first));
+    if (f) f.focus({ preventScroll: true });
+  });
+  applyTimeline();
+}
+
+/* the fishing line: in from the surface, through every entry, down into the pond */
+function layoutLine() {
+  const wrap = $('#tlWrap');
+  if (!flLayer || !wrap || !wrap.offsetParent) return;
+  const mr = main.getBoundingClientRect(), off = mr.top + scrollY;
+  const bx = el => { const r = el.getBoundingClientRect(); return { l: r.left - mr.left, r: r.right - mr.left, t: r.top - mr.top, b: r.bottom - mr.top, h: r.height }; };
+  const one = innerWidth < 960, ph = innerWidth <= 640, Wr = bx(wrap);
+  const x = Wr.l + (ph ? 36 : 53);
+  const evs = $$('.ev', wrap).filter(e => !e.hidden && e.offsetParent);
+  if (!evs.length) { flLayer.innerHTML = ''; return; }
+  const top = one ? Math.max(Wr.t - 28, bx($('#chips')).b + 16) : bx($('#experience')).t + 30;
+  const last = bx(evs[evs.length - 1]);
+  const j = Pond ? Pond.join() : null, joins = !!(j && j.joins);
+  const band = bx($('#band-200'));
+  const end = joins ? bx(j.el).t : band.t + band.h * 0.6;
+  let segs;
+  if (moreBox && !moreBox.hidden) { const m = bx(moreBox); segs = [[top, last.b + 8, 0], [last.b + 8, m.b + 26, 1], [m.b + 26, end, 0]]; }
+  else segs = [[top, end, 0]];
+  /* keep the line off the band's words */
+  const bt = bx($('#band-200 .band-text'));
+  if (x > bt.l - 12 && x < bt.r + 12) segs = segs.flatMap(([a, b, d]) => (d || b <= bt.t - 14 || a >= bt.b + 14 ? [[a, b, d]] : [[a, bt.t - 14, d], [bt.b + 14, b, d]]));
+  segs = segs.filter(([a, b]) => b - a > 2);
+  const ya = yAtDepth(196) - off, yb = yAtDepth(250) - off;
+  const solid = segs.filter(s => !s[2]), s0 = solid[0], s1 = solid[solid.length - 1];
+  flLayer.innerHTML = segs.map(s => {
+    const [a, b, d] = s;
+    let st = `left:${(d ? x - 0.25 : x).toFixed(2)}px;top:${Math.round(a)}px;height:${Math.round(b - a)}px;`;
+    if (!d) {
+      if (b > ya) st += `background:linear-gradient(var(--fl-d) ${Math.round(ya - a)}px,var(--fl-l) ${Math.round(yb - a)}px);`;
+      const fin = s === s0, fout = s === s1 && !joins;
+      if (fin || fout) { const m = `linear-gradient(${fin ? `transparent,#000 ${one ? 44 : 120}px` : '#000,#000'},${fout ? '#000 calc(100% - 140px),transparent' : '#000'})`; st += `-webkit-mask-image:${m};mask-image:${m};`; }
+    }
+    return `<i class="fl${d ? ' fl-dots' : ''}" style="${st}"></i>`;
+  }).join('');
+}
+
+/* ---------------- pixel art for the pond: every sprite is drawn in code, one art pixel scaled by a whole number ---------------- */
+const PX = (() => {
+  const th = (x, y) => (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+  function surf(cv, w, h) {
+    cv.width = w; cv.height = h;
+    const g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    const px = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (!c || x < 0 || y < 0 || x >= w || y >= h) return; g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+    const rect = (x, y, ww, hh, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
+    const alpha = (x, y, c, a) => { g.globalAlpha = a; px(x, y, c); g.globalAlpha = 1; };
+    return { cv, g, w, h, px, rect, alpha };
+  }
+  const blank = (w, h) => ({ w, h, p: Array.from({ length: h }, () => Array(w).fill(null)) });
+  const set = (s, x, y, c) => { if (x >= 0 && y >= 0 && x < s.w && y < s.h) s.p[y][x] = c; };
+  const get = (s, x, y) => (x >= 0 && y >= 0 && x < s.w && y < s.h ? s.p[y][x] : null);
+  const GOLD = { body: '#ffd34d', back: '#e3a823', belly: '#fff3b8', finC: '#ffe27a', spots: '#e3a823', cheek: '#ffb347', specks: '#e3a823', whiskers: '#fff3b8', spikes: '#e3a823', patch: '#fff8e0' };
+  const SPECIES = {
+    eel: { name: 'Noodle eel', body: '#ecd6a6', back: '#c4a671', belly: '#fbf1d8', eel: true },
+    snapper: { name: 'Chili snapper', body: '#e2574c', back: '#b2372e', belly: '#f6a27e', finC: '#c9473c', len: 12, h: 7, tail: 4, finH: 2, fork: true, gill: true },
+    salmon: { name: 'Salmon', body: '#f08a6c', back: '#c55f48', belly: '#fbd3bd', finC: '#d6735a', len: 13, h: 6, tail: 4, finH: 1, fork: true, gill: true, specks: '#93412f' },
+    puffer: { name: 'Sugar puffer', body: '#f4a6c0', back: '#d47b9b', belly: '#fde3ec', finC: '#e591af', len: 9, h: 9, tail: 3, round: true, spikes: '#c66b8d' },
+    catfish: { name: 'Boba catfish', body: '#b07d51', back: '#7d5434', belly: '#dfb98f', finC: '#91643f', len: 13, h: 6, tail: 4, finH: 1, whiskers: '#ead7b8', spots: '#3a2316' },
+    sunfish: { name: 'Sunfish', body: '#f2c14e', back: '#cc9624', belly: '#fde9a8', finC: '#dca634', len: 10, h: 8, tail: 3, finH: 2, belowFin: true, cheek: '#f0843a' },
+    koi: { name: 'Koi', body: '#f6f1e7', back: '#e0d8c8', belly: '#ffffff', finC: '#f2e9da', patch: '#e2574c', len: 14, h: 6, tail: 6, finH: 1, fork: true, flowing: true }
+  };
+  const EYE = '#13090a';
+  function buildEel(sp) {
+    const L = 20, amp = 1.5, per = 11, T = 3, H = T + 6, s = blank(L + 1, H), mid = (H - 1) / 2, tops = [];
+    for (let x = 0; x < L; x++) {
+      const yc = mid + amp * Math.sin((x / per) * Math.PI * 2 + 2.2), t = x < 2 ? 1 : x < 5 ? 2 : T, y0 = Math.round(yc - t / 2);
+      tops[x] = y0;
+      for (let k = 0; k < t; k++) set(s, x, y0 + k, t > 1 && k === 0 ? sp.back : t > 2 && k === t - 1 ? sp.belly : sp.body);
+    }
+    for (let x = 7; x < L - 4; x += 3) set(s, x, tops[x] - 1, sp.back);
+    set(s, L, tops[L - 1] + 1, sp.body);
+    set(s, L - 2, tops[L - 2] + 1, EYE);
+    s.mouth = [L, tops[L - 1] + 1];
+    return s;
+  }
+  function buildFish(sp) {
+    if (sp.eel) return buildEel(sp);
+    const { len, h, tail } = sp, finH = sp.finH || 0;
+    const W = tail + len + (sp.whiskers ? 3 : 0) + (sp.spikes ? 1 : 0), H = h + finH * 2 + 2 + (sp.spikes ? 2 : 0);
+    const s = blank(W, H), cx = tail + (len - 1) / 2, cy = (H - 1) / 2, rx = len / 2, ry = h / 2;
+    const inBody = (x, y) => { const dx = (x - cx) / rx, dy = (y - cy) / ry; return dx * dx + dy * dy <= 1.04; };
+    for (let x = 0; x < tail; x++) {
+      const t = (tail - x) / tail, spread = sp.round ? 0.5 + t * h * 0.28 : sp.flowing ? 0.6 + t * h * 0.5 : 0.5 + t * h * 0.42;
+      for (let y = 0; y < H; y++) {
+        const d = Math.abs(y - cy);
+        if (d > spread || (sp.fork && x < tail * 0.45 && d < spread * 0.45)) continue;
+        set(s, x, y, sp.flowing && (x + y) % 3 === 0 ? sp.patch : sp.finC);
+      }
+    }
+    for (let x = tail; x < tail + len; x++) for (let y = 0; y < H; y++) {
+      if (!inBody(x, y)) continue;
+      const dy = (y - cy) / ry;
+      set(s, x, y, dy < -0.5 ? sp.back : dy > 0.3 ? sp.belly : sp.body);
+    }
+    if (finH) {
+      const x0 = Math.round(tail + len * 0.25), x1 = Math.round(tail + len * 0.62), pk = x0 + (x1 - x0) * 0.55;
+      for (let x = x0; x <= x1; x++) {
+        let top = 0;
+        while (top < H && !inBody(x, top)) top++;
+        const k = 1 - Math.abs(x - pk) / ((x1 - x0) * 0.6 + 0.5), fh = Math.max(1, Math.round(finH * Math.max(0.35, k)));
+        for (let i = 1; i <= fh; i++) set(s, x, top - i, sp.finC);
+      }
+    }
+    if (sp.belowFin) {
+      for (let x = Math.round(tail + len * 0.3); x <= Math.round(tail + len * 0.5); x++) {
+        let bot = H - 1;
+        while (bot > 0 && !inBody(x, bot)) bot--;
+        set(s, x, bot + 1, sp.finC);
+        if (x === Math.round(tail + len * 0.36)) set(s, x, bot + 2, sp.finC);
+      }
+    }
+    const hx = tail + len - 1, at = (fx, fy) => [Math.round(tail + len * fx), Math.round(cy + fy * ry)];
+    if (sp.gill) for (let y = Math.round(cy - 1); y <= Math.round(cy + 1); y++) set(s, Math.round(tail + len * 0.66), y, sp.back);
+    if (sp.specks) [[0.32, -0.55], [0.45, -0.3], [0.56, -0.6], [0.24, -0.25]].forEach(([a, b]) => set(s, ...at(a, b), sp.specks));
+    if (sp.spots) [[0.3, -0.2], [0.44, 0.1], [0.56, -0.3], [0.38, -0.55], [0.22, 0.15]].forEach(([a, b]) => set(s, ...at(a, b), sp.spots));
+    if (sp.cheek) { set(s, Math.round(tail + len * 0.66), Math.round(cy - 0.5), sp.cheek); set(s, Math.round(tail + len * 0.66), Math.round(cy + 0.5), sp.cheek); }
+    if (sp.flowing) [[0.3, -0.1], [0.42, 0.2], [0.55, -0.25]].forEach(([a, b]) => { const [x, y] = at(a, b); set(s, x, y, sp.patch); set(s, x + 1, y, sp.patch); });
+    if (sp.spikes) {
+      for (let a = -2.4; a <= 2.4; a += 0.6) {
+        const x = Math.round(cx + Math.cos(a) * (rx + 0.9)), y = Math.round(cy + Math.sin(a) * (ry + 0.9));
+        if (!get(s, x, y)) set(s, x, y, sp.spikes);
+      }
+    }
+    const ex = hx - 2, ey = Math.round(cy - ry * (sp.round ? 0.25 : 0.2));
+    set(s, ex, ey, EYE);
+    if (sp.round) { set(s, ex, ey - 1, '#ffffff'); set(s, ex + 1, ey + 2, sp.back); }
+    if (sp.whiskers) { const my = Math.round(cy + 0.5); [[1, 0], [2, 1], [3, 1], [1, 1], [2, 2], [2, 3]].forEach(([dx, dy]) => set(s, hx + dx, my + dy, sp.whiskers)); }
+    s.mouth = [hx, Math.round(cy)];
+    return s;
+  }
+  const built = {};
+  function sprite(kind, gold) {
+    const key = kind + (gold ? ':g' : '');
+    if (!built[key]) built[key] = buildFish(gold ? { ...SPECIES[kind], ...GOLD } : SPECIES[kind]);
+    return built[key];
+  }
+  function rotUp(s) { const r = blank(s.h, s.w); for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) set(r, y, s.w - 1 - x, s.p[y][x]); return r; }
+  function blit(S, s, x0, y0, flip) {
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const c = s.p[y][x]; if (c) S.px(x0 + (flip ? s.w - 1 - x : x), y0 + y, c); }
+  }
+  function halo(S, s, x0, y0, flip, col, a1, a2) {
+    const hit = (x, y) => get(s, flip ? s.w - 1 - (x - x0) : x - x0, y - y0);
+    for (let y = y0 - 2; y < y0 + s.h + 2; y++) for (let x = x0 - 2; x < x0 + s.w + 2; x++) {
+      if (hit(x, y)) continue;
+      let d = 9;
+      for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if (hit(x + i, y + j)) d = Math.min(d, Math.max(Math.abs(i), Math.abs(j)));
+      if (d === 1) S.alpha(x, y, col, a1); else if (d === 2 && (x + y) % 2 === 0) S.alpha(x, y, col, a2);
+    }
+  }
+  /* each fish, facing either way or hanging from the hook, rendered once onto its own small canvas */
+  const cut = {};
+  function sc(kind, gold, flip, up) {
+    const key = `${kind}${gold ? 'g' : ''}${flip ? 'f' : ''}${up ? 'u' : ''}`;
+    if (cut[key]) return cut[key];
+    const s0 = sprite(kind, gold), s = up ? rotUp(s0) : s0, pad = gold ? 2 : 0, c = document.createElement('canvas'), S = surf(c, s.w + pad * 2, s.h + pad * 2);
+    if (gold) halo(S, s, pad, pad, flip && !up, '#ffd34d', 0.26, 0.14);
+    blit(S, s, pad, pad, flip && !up);
+    const m = s0.mouth;
+    const mouth = up ? [m[1], s0.w - 1 - m[0]] : [flip ? s.w - 1 - m[0] : m[0], m[1]];
+    return (cut[key] = { c, pad, w: s.w, h: s.h, mouth });
+  }
+  function icon(cv, kind, gold, scaleCss) {
+    const s = kind === 'box' ? BOX : sprite(kind, gold), S = surf(cv, s.w, s.h);
+    blit(S, s, 0, 0, false);
+    if (scaleCss) { cv.style.width = s.w * scaleCss + 'px'; cv.style.height = s.h * scaleCss + 'px'; }
+    return s;
+  }
+  function fromRows(rows, pal) { const s = blank(rows[0].length, rows.length); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (pal[ch]) set(s, x, y, pal[ch]); })); return s; }
+  const BOX = fromRows(['...ooooo...', '...o...o...', 'ooooooooooo', 'orrrrrrrrro', 'orrrryrrrro', 'ooooooooooo', 'oRRRRRRRRRo', 'oRRRRRRRRRo', 'ooooooooooo'], { o: '#04131b', r: '#e2574c', R: '#c4443a', y: '#ffd34d' });
+  const DECOR = {
+    noodles: fromRows(['..m...m..', '...m...m.', '.nnnnnnn.', 'rrrrrrrrr', '.wwwwwww.', '..wswsw..', '...www...'], { m: '#a9dfe4', n: '#f2d58c', r: '#c84a3c', w: '#efe6d2', s: '#cfc4ab' }),
+    spicy: fromRows(['......gg', '.....gg.', '...rrr..', '..rhrr..', '.rhrr...', '.rrr....', 'rrr.....', '.r......'], { g: '#4f9a4a', r: '#d8382c', h: '#f07a64' }),
+    japanese: fromRows(['.ooooooo.', 'olololloo', 'wwwwwwwww', 'wwnnnnnww', '.wwnnnww.'], { o: '#f08a6c', l: '#fbd3bd', w: '#f3f1ea', n: '#1e2b24' }),
+    sweets: fromRows(['....c....', '.ppppppp.', 'pppppppp.', 'yyyyyyyy.', 'pppppppp.', 'yyyyyyyy.'], { c: '#d8382c', p: '#f4a6c0', y: '#f6dc9a' }),
+    drinks: fromRows(['....s..', '...s...', '.lllll.', '.ttttt.', '.ttttt.', '.tbtbt.', '.bbtbb.', '..ttt..'], { s: '#e2574c', l: '#e9f2f4', t: '#c99a6e', b: '#2b1a10' }),
+    brunch: fromRows(['..wwww..', '.wwyyww.', 'wwyyyyww', '.wwyyww.', '..wwww..'], { w: '#f6f3ea', y: '#f2b632' }),
+    italian: fromRows(['....y....', '...yry...', '..yyyyy..', '..yyyry..', '.yryyyyy.', '.yyyyyry.', 'cyyryyyyc', 'ccccccccc'], { c: '#c98b45', y: '#f3cf6a', r: '#c8402f' }),
+    thai: fromRows(['..m...m..', '...m...m.', '.yyygyyy.', 'bbbbbbbbb', '.bbbbbbb.', '..bsbsb..', '...bbb...'], { m: '#a9dfe4', y: '#e8a33d', g: '#5fa04e', b: '#3f86a8', s: '#2f6a87' }),
+    bar: fromRows(['.......c.', 'kkkkkkkkk', '.kpppppk.', '..kpppk..', '...kpk...', '....k....', '....k....', '..kkkkk..'], { k: '#d6edf2', p: '#f07aa8', c: '#e2574c' }),
+    /* a little dish for each country tank: a bamboo steamer of soup dumplings, a burger */
+    CN: fromRows(['..m....m...', '...m....m..', '..w..w..w..', '.www.www.ww', 'bbbbbbbbbbb', 'BbBbBbBbBbB', 'bbbbbbbbbbb', '.BBBBBBBBB.'], { m: '#a9dfe4', w: '#f6f0e2', b: '#d9b26a', B: '#a97f3e' }),
+    US: fromRows(['...ooooo...', '.ooyooyoo..', 'ooooooyoooo', 'ggggggggggg', 'rrrcrrrcrrr', 'mmmmmmmmmmm', '.ooooooooo.'], { o: '#d99a4e', y: '#f7e6b8', g: '#6dbb4f', r: '#d8443a', c: '#f3c64a', m: '#6b3b25' })
+  };
+  DECOR.JP = DECOR.japanese;
+  /* small pixel flags for the tank labels */
+  const FLAGS = {
+    CN: fromRows(['RRRRRRRRRRRR', 'RRYRRYRRRRRR', 'RYYYRRYRRRRR', 'RYRYRRRRRRRR', 'RRRRRRYRRRRR', 'RRRRRYRRRRRR', 'RRRRRRRRRRRR', 'RRRRRRRRRRRR'], { R: '#de2910', Y: '#ffde00' }),
+    US: fromRows(['BBBBBRRRRRRRR', 'BwBwBWWWWWWWW', 'BBwBBRRRRRRRR', 'BwBwBWWWWWWWW', 'BBBBBRRRRRRRR', 'WWWWWWWWWWWWW', 'RRRRRRRRRRRRR', 'WWWWWWWWWWWWW', 'RRRRRRRRRRRRR'], { B: '#3c3b6e', w: '#ffffff', W: '#eef2f4', R: '#c8323f' }),
+    JP: fromRows(['WWWWWWWWWWWW', 'WWWWWWWWWWWW', 'WWWWWRRWWWWW', 'WWWWRRRRWWWW', 'WWWWRRRRWWWW', 'WWWWWRRWWWWW', 'WWWWWWWWWWWW', 'WWWWWWWWWWWW'], { W: '#f4f4f2', R: '#bc002d' }),
+    PE: fromRows(['RRRRWWWWRRRR', 'RRRRWWWWRRRR', 'RRRRWWWWRRRR', 'RRRRWWWWRRRR', 'RRRRWWWWRRRR', 'RRRRWWWWRRRR', 'RRRRWWWWRRRR', 'RRRRWWWWRRRR'], { R: '#d91023', W: '#f4f4f2' })
+  };
+  function flag(cv, id, scaleCss) {
+    const s = FLAGS[id];
+    if (!s) return null;
+    const S = surf(cv, s.w, s.h);
+    blit(S, s, 0, 0, false);
+    if (scaleCss) { cv.style.width = s.w * scaleCss + 'px'; cv.style.height = s.h * scaleCss + 'px'; }
+    return s;
+  }
+  const band = (colors, t, x, y) => { const f = Math.max(0, Math.min(0.9999, t)) * (colors.length - 1), i = Math.floor(f); return f - i > th(x, y) ? colors[Math.min(colors.length - 1, i + 1)] : colors[i]; };
+  const SKY = ['#050f18', '#081725', '#0b2031', '#0f2a3d'];
+
+  /* the still parts of the pond, painted once per size: sky, moon, pines, banks, water, floor, reeds and lily pads */
+  function scene(W, H, seed) {
+    const cv = document.createElement('canvas'), S = surf(cv, W, H), r = rng(seed || 11);
+    const hor = Math.round(H * 0.25), S0 = hor + 2, S1 = S0 + 4, floor0 = H - 12;
+    const bankL = Math.round(W * 0.085), bankR = Math.round(W * 0.09);
+    const xl = y => bankL + Math.max(0, y - S0) * 0.12, xr = y => W - 1 - (bankR + Math.max(0, y - S0) * 0.12);
+    const floorY = x => floor0 + Math.round(1.6 * Math.sin(x * 0.11) + 1.1 * Math.sin(x * 0.29 + 1));
+    const water = (x, y) => y >= S0 && x > xl(y) && x < xr(y) && y < floorY(x);
+    for (let y = 0; y <= S1; y++) for (let x = 0; x < W; x++) S.px(x, y, band(SKY, y / (hor + 2), x, y));
+    const mx = Math.round(W * 0.55), my = 9;
+    for (let y = my - 9; y <= my + 9; y++) for (let x = mx - 9; x <= mx + 9; x++) { const d = Math.hypot(x - mx, y - my); if (d > 5.2 && d < 8.5 && th(x, y) < 0.32) S.px(x, y, '#12324a'); }
+    for (let y = my - 6; y <= my + 6; y++) for (let x = mx - 6; x <= mx + 6; x++) {
+      const a = Math.hypot(x - mx, y - my) <= 5.2, b = Math.hypot(x - mx - 2.6, y - my + 1.6) <= 4.6;
+      if (a && !b) S.px(x, y, Math.hypot(x - mx - 2.6, y - my + 1.6) < 5.6 ? '#c9c3a0' : '#f2edd0');
+    }
+    const stars = [];
+    for (let i = 0; i < Math.round(W / 8); i++) {
+      const x = Math.floor(r() * W), y = Math.floor(r() * (hor - 4));
+      if (Math.hypot(x - mx, y - my) < 10) continue;
+      const big = r() < 0.12;
+      S.px(x, y, r() < 0.2 ? '#74f0db' : '#cfe9ef');
+      if (big) { S.px(x - 1, y, '#4d6f7c'); S.px(x + 1, y, '#4d6f7c'); S.px(x, y - 1, '#4d6f7c'); S.px(x, y + 1, '#4d6f7c'); }
+      else if (stars.length < 9) stars.push([x, y, band(SKY, y / (hor + 2), x, y)]);
+    }
+    const pine = (x0, hgt, col) => { for (let j = 0; j < hgt; j++) { const half = Math.floor(j / 2.2); S.rect(x0 - half, hor - hgt + j + 1, half * 2 + 1, 1, col); } };
+    for (let x = -4; x < W + 4; x += 3 + Math.floor(r() * 4)) pine(x, 5 + Math.floor(r() * 6), '#071a23');
+    S.rect(0, hor - 1, W, 3, '#071a23');
+    for (let x = -2; x < W + 4; x += 7 + Math.floor(r() * 9)) if (x < bankL + 18 || x > W - bankR - 18 || r() < 0.35) pine(x, 9 + Math.floor(r() * 7), '#0a2029');
+    for (let y = S0 - 2; y < H; y++) for (let x = 0; x < W; x++) {
+      if (x > xl(y) && x < xr(y)) continue;
+      if (y < S0) { S.px(x, y, y === S0 - 2 ? '#4c9a5c' : '#2f6b46'); continue; }
+      S.px(x, y, th(x, y) < 0.28 ? '#352a24' : '#29201c');
+    }
+    for (let x = 0; x < W; x++) {
+      if (x > xl(S0) + 1 && x < xr(S0) - 1) continue;
+      if (r() < 0.45) S.px(x, S0 - 3, r() < 0.5 ? '#4c9a5c' : '#3a8050');
+      if (r() < 0.12) S.px(x, S0 - 4, '#4c9a5c');
+    }
+    for (let i = 0; i < 9; i++) {
+      const side = i % 2, y = S0 + 4 + Math.floor(r() * (H - S0 - 8));
+      const x = side ? Math.round(xr(y) + 2 + r() * 8) : Math.round(xl(y) - 3 - r() * 8);
+      S.rect(x, y, 3, 2, '#3b4a50'); S.px(x, y, '#566a70');
+    }
+    const WAT = ['#16506a', '#124459', '#0e384b', '#0b2d3d', '#082331'];
+    for (let y = S0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (!water(x, y)) continue;
+      let c = y <= S1 ? band(['#2a7488', '#1d6077', '#16506a'], (y - S0) / (S1 - S0), x, y) : band(WAT, (y - S1) / (floor0 - S1), x, y);
+      if (y > S1 && ((x + (y - S1) * 0.55) % 41) < 6 && th(x, y) < 0.22) c = '#1a5a72';
+      S.px(x, y, c);
+    }
+    [[1, 5, 0.42], [3, 3, 0.3], [5, 1, 0.22]].forEach(([dy, w, a]) => { for (let i = 0; i < w; i++) S.alpha(mx - 1 - Math.floor(w / 2) + i, S0 + dy, '#f2edd0', a); });
+    for (let x = 0; x < W; x++) for (let y = floorY(x); y < H; y++) {
+      if (x <= xl(y) || x >= xr(y)) continue;
+      S.px(x, y, y === floorY(x) ? '#2d5057' : th(x, y) < 0.35 ? '#24434a' : '#1c353b');
+    }
+    for (let i = 0; i < Math.round(W / 14); i++) {
+      const x = Math.round(xl(floor0) + 4 + r() * (xr(floor0) - xl(floor0) - 8)), y = floorY(x) - 1;
+      S.rect(x, y, 2 + Math.floor(r() * 2), 2, '#3a565c'); S.px(x, y, '#54777c');
+    }
+    [0.06, 0.17, 0.36, 0.5, 0.71, 0.83, 0.94].forEach(f => {
+      const x0 = Math.round(xl(floor0) + 3 + f * (xr(floor0) - xl(floor0) - 6)), hgt = 10 + Math.floor(r() * 16), ph = r() * 6;
+      for (let j = 0; j < hgt; j++) {
+        const x = x0 + Math.round(1.3 * Math.sin(j * 0.42 + ph)), y = floorY(x0) - 1 - j;
+        S.px(x, y, j % 3 === 0 ? '#3b8559' : '#2a6648');
+        if (j < hgt * 0.4) S.px(x + 1, y, '#235a3f');
+      }
+    });
+    const reed = (x, top, lean, cat) => {
+      for (let y = S0 + 3; y >= top; y--) S.px(x + Math.round((S0 + 3 - y) * lean), y, y > S0 ? '#2b5a3c' : '#3e7a52');
+      if (cat) { const tx = x + Math.round((S0 + 3 - top) * lean); S.rect(tx, top + 1, 1, 4, '#7a5236'); S.px(tx, top + 1, '#946542'); }
+    };
+    const L0 = Math.round(xl(S0)), R0 = Math.round(xr(S0));
+    [[1, 12, 0, 1], [3, 17, -0.06, 1], [4, 9, 0.08, 0], [6, 14, 0.05, 1], [8, 7, 0, 0]].forEach(([dx, hh, ln, c]) => reed(L0 + dx, S0 - hh, ln, c));
+    [[-2, 15, 0.04, 1], [-4, 10, -0.08, 0], [-5, 19, 0.02, 1], [-7, 8, 0, 0]].forEach(([dx, hh, ln, c]) => reed(R0 + dx, S0 - hh, ln, c));
+    [0.2, 0.72, 0.9].forEach((f, i) => {
+      const x = Math.round(xl(S0) + f * (xr(S0) - xl(S0)));
+      for (let j = 0; j < 7; j++) S.px(x + Math.round(Math.sin(j * 0.9 + i) * 0.8), S0 + 2 + j, '#245a3b');
+      S.rect(x - 4, S0 - 1, 9, 1, '#4c9a5c'); S.rect(x - 5, S0, 11, 1, '#3f8a57');
+      S.px(x - 5, S0, '#2a6140'); S.px(x + 5, S0, '#2a6140');
+      S.rect(x - 4, S0 + 1, 9, 1, '#0c3644');
+      S.px(x + 1, S0 - 1, '#1d6077'); S.px(x + 2, S0 - 1, '#1d6077');
+      if (i === 1) { S.rect(x - 2, S0 - 3, 3, 2, '#f4a6c0'); S.px(x - 3, S0 - 2, '#e98bab'); S.px(x + 1, S0 - 2, '#e98bab'); S.px(x - 1, S0 - 3, '#f9e27a'); }
+    });
+    return { cv, W, H, S0, S1, floor0, xl, xr, water, stars, hookY: Math.round(S1 + (floor0 - S1) * 0.36) };
+  }
+
+  /* one tank in the tackle box: a fish for every place, in the species of its food, and a little dish for the country */
+  function drawTank(cv, o) {
+    const W = o.W, H = o.H, S = surf(cv, W, H), r = rng(o.seed || 3), top = 5, sand = H - 7;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let c;
+      if (y < 3) c = y === 0 ? '#4e7280' : '#24404c';
+      else if (y < top) c = '#0d2532';
+      else if (y < sand) { c = band(['#22687d', '#1a5669', '#134457', '#0f394a'], (y - top) / (sand - top), x, y); if (((x + (y - top) * 0.6) % 37) < 7 && th(x, y) < 0.35) c = '#2a7389'; }
+      else if (y < H - 1) c = y === sand ? '#b8a37a' : th(x, y) < 0.4 ? '#a08c64' : '#8c7a58';
+      else c = '#24404c';
+      S.px(x, y, c);
+    }
+    for (let x = 2; x < W - 2; x++) if ((x * 5) % 7 < 3) S.px(x, top, '#8fdfe3');
+    for (let y = 3; y < H - 1; y++) { S.px(0, y, '#2c4a57'); S.px(W - 1, y, '#1a3340'); if (y > top + 1 && y < top + 12) S.px(1, y, '#5f97a6'); }
+    S.rect(W * 0.18, 3, W * 0.64, 1, '#e8f6c8');
+    [0.12, 0.88].forEach(f => {
+      const x0 = Math.round(W * f), hgt = 12 + Math.floor(r() * 10), ph = r() * 5;
+      for (let j = 0; j < hgt; j++) S.px(x0 + Math.round(1.2 * Math.sin(j * 0.5 + ph)), sand - 1 - j, j % 3 === 0 ? '#4da36a' : '#2f7a4e');
+    });
+    const d = DECOR[o.deco];
+    if (d) {
+      const dx = Math.round(W * 0.64), dy = sand - d.h + 2;
+      blit(S, d, dx, dy, false);
+      for (let k = 0; k < 5; k++) S.px(dx + 2 + (k % 2), dy - 3 - k * 4, '#bfeff2');
+    }
+    const n = o.items.length, spots = [], lanes = n > 12 ? 5 : n > 7 ? 4 : 3;
+    o.items.forEach((it, i) => {
+      const s = sprite(o.kinds[i], it.fav);
+      const x = Math.round(6 + (i + 0.5) * (W - 12 - s.w) / n + (i % 2 ? 4 : -2)), y = Math.round(top + 4 + ((i * 7) % lanes) * ((sand - top - 7 - s.h) / (lanes - 1)));
+      const left = i % 2 === 1;
+      if (it.fav) halo(S, s, x, y, left, '#ffd34d', 0.26, 0.14);
+      blit(S, s, x, y, left);
+      spots.push({ x, y, w: s.w, h: s.h, it });
+    });
+    return { W, H, spots };
+  }
+  return { SPECIES, sc, icon, flag, scene, drawTank };
+})();
+
+/* ---------------- the pond: drop the hook, and a place to eat bites ---------------- */
+function makePond() {
+  const sec = $('#pond'), game = $('#game'), cv = $('#pondArt'), catchEl = $('#catch'), hintEl = $('#pondHint'), countEl = $('#caughtN');
+  let DATA = null;
+  try { const el = $('#pondData'); DATA = el ? JSON.parse(el.textContent) : null; } catch (e) { DATA = null; }
+  const CATS = DATA && Array.isArray(DATA.categories) ? DATA.categories.filter(c => c && c.id && PX.SPECIES[c.kind]) : [];
+  const PLACES = DATA && Array.isArray(DATA.places) ? DATA.places.filter(p => p && p.name && CATS.some(c => c.id === p.cat)) : [];
+  if (!sec || !game || !cv || !PLACES.length) {
+    if (sec) sec.hidden = true;
+    $$('[data-nav="pond"]').forEach(a => { a.hidden = true; });
+    return null;
+  }
+  if (DATA.sample) $$('.sample').forEach(s => { s.hidden = false; });
+  const g = cv.getContext('2d');
+  const catOf = id => CATS.find(c => c.id === id);
+  const kindOf = p => catOf(p.cat).kind;
+  const COUNTRIES = Array.isArray(DATA.countries) ? DATA.countries.filter(c => c && c.id) : [];
+  const countryOf = p => COUNTRIES.find(c => c.id === p.country) || { id: p.country || '', name: p.country || '' };
+  const regionOf = p => p.region || p.city;
+  const where = p => [p.city, p.region !== p.city ? p.region : '', countryOf(p).name].filter(Boolean).join(', ');
+  const CJK = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
+  const zh = (el, v) => { if (CJK.test(v)) el.lang = 'zh-CN'; else el.removeAttribute('lang'); };
+  const caught = new Set();
+  try { const raw = JSON.parse(store.get('pond-caught') || '[]'); if (Array.isArray(raw)) raw.forEach(n => { if (PLACES.some(p => p.name === n)) caught.add(n); }); } catch (e) { /* a fresh pond */ }
+  const count = () => { countEl.textContent = `${caught.size} / ${PLACES.length} caught`; };
+
+  let W = 240, H = 120, SC = 4, lineX = 100, joins = false, geo = null, key = '';
+  let fish = [], bubbles = [], ripples = [], drops = [], tick = 0, clock = 0;
+  let state = 'idle', st = 0, target = null, cast = null, reel = null, hanging = null, drop = null;
+  const hook = { bx: 100, hy: 40 };
+  const motionOff = () => paused || (reduced && store.get('ocean-motion') !== 'on');
+  const ease = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const px = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return; g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+  const rect = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const alpha = (x, y, c, a) => { g.globalAlpha = a; px(x, y, c); g.globalAlpha = 1; };
+  function seg(x0, y0, x1, y1, c) {
+    const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+    let err = dx + dy;
+    for (let n = 0; n < 2000; n++) { px(x0, y0, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; } }
+  }
+
+  /* ---------- size: whole-number scale, and the page's line drops straight in when it can ---------- */
+  function layout() {
+    const wrap = $('.wrap', sec), ph = innerWidth <= 640;
+    const avail = Math.max(200, (wrap ? wrap.clientWidth : innerWidth - 32) - 16);
+    SC = ph ? 2 : avail >= 960 ? 4 : 3;
+    W = ph ? Math.max(130, Math.floor(avail / 2)) : Math.min(240, Math.floor(avail / SC));
+    H = ph ? 150 : SC === 3 ? 168 : 128;
+    cv.style.width = W * SC + 'px';
+    cv.style.height = H * SC + 'px';
+    const tw = $('#tlWrap'), head = $('#pondHead'), foot = $('#pondFoot');
+    const lc = tw && tw.offsetParent ? tw.getBoundingClientRect().left + (ph ? 36 : 53) + 0.75 : -1;
+    const r = cv.getBoundingClientRect();
+    const a = Math.round((lc - r.left) / SC - 0.5);
+    joins = innerWidth >= 960 && a > W * 0.2 && a < W * 0.6;
+    const lx = joins ? a : Math.round(W * (ph ? 0.5 : 0.42));
+    if (joins && wrap) {
+      head.style.marginLeft = Math.max(0, lc + 22 - wrap.getBoundingClientRect().left).toFixed(1) + 'px';
+      foot.style.maxWidth = W * SC + 8 + 'px';
+      foot.style.paddingLeft = Math.max(0, lc + 22 - (r.left - 4)).toFixed(1) + 'px';
+    } else { head.style.marginLeft = ''; foot.style.maxWidth = ''; foot.style.paddingLeft = ''; }
+    const k = `${W}x${H}@${SC}:${lx}`;
+    if (k === key) return;
+    key = k;
+    lineX = lx;
+    cv.width = W;
+    cv.height = H;
+    g.imageSmoothingEnabled = false;
+    geo = PX.scene(W, H, 11);
+    if (!catchEl.hidden) hideCard();
+    state = 'idle'; target = null; cast = null; reel = null; hanging = null; drop = null;
+    hook.bx = lineX; hook.hy = geo.hookY;
+    bubbles = []; ripples = []; drops = [];
+    stock();
+    setHint();
+    draw();
+  }
+
+  /* ---------- the fish: a place each, with uncaught places first ---------- */
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function makeFish(p, i, n, x) {
+    const kind = kindOf(p), gold = !!p.fav, a = PX.sc(kind, gold, false);
+    const span = geo.floor0 - geo.S1 - 8 - a.h, fy = ((i * 0.618 + 0.21) % 1);
+    const y = Math.round(geo.S1 + 4 + fy * span);
+    const lo = geo.xl(y + a.h) + 3, hi = geo.xr(y + a.h) - 3 - a.w;
+    return { p, kind, gold, w: a.w, h: a.h, x: x != null ? x : lo + ((i + 0.5) / n + (Math.random() - 0.5) * 0.08) * (hi - lo), y, by: y, dir: Math.random() < 0.5 ? 1 : -1, v: 4 + Math.random() * 4, ph: Math.random() * 6, mode: 'swim', bt: 2 + Math.random() * 7, blink: 0, flee: 0 };
+  }
+  function stock() {
+    const n = Math.min(PLACES.length, W >= 220 ? 10 : W >= 170 ? 8 : 7);
+    const pool = shuffle(PLACES.slice()).sort((a, b) => caught.has(a.name) - caught.has(b.name));
+    const pick = pool.slice(0, n);
+    if (!pick.some(p => p.fav)) { const f = pool.find(p => p.fav); if (f) pick[n - 1] = f; }
+    fish = shuffle(pick).map((p, i) => makeFish(p, i, n));
+  }
+  const mouthOf = f => { const a = PX.sc(f.kind, f.gold, f.dir < 0); return { x: f.x + a.mouth[0], y: f.y + a.mouth[1] }; };
+
+  /* ---------- casting ---------- */
+  function pick(ax, ay) {
+    let best = null, bs = Infinity;
+    for (const f of fish) {
+      if (f.blink) continue;
+      const inside = ax >= f.x - 3 && ax <= f.x + f.w + 3 && ay >= f.y - 3 && ay <= f.y + f.h + 3;
+      const s = inside ? -1 : Math.hypot(f.x + f.w / 2 - ax, f.y + f.h / 2 - ay) * (caught.has(f.p.name) ? 1.8 : 1);
+      if (s < bs) { bs = s; best = f; }
+    }
+    return best;
+  }
+  function castAt(ax, ay) {
+    if (!geo) return;
+    if (state === 'caught') { castAgain(); return; }
+    if (state !== 'idle') return;
+    const ty = clamp(Math.round(ay), geo.S1 + 4, geo.floor0 - 6), tx = clamp(Math.round(ax), Math.ceil(geo.xl(ty)) + 6, Math.floor(geo.xr(ty)) - 6);
+    const f = pick(ax, ay);
+    if (!f) return;
+    if (motionOff()) { land(f); return; }
+    target = f;
+    cast = { x0: hook.bx, x1: tx, y1: ty, landed: false };
+    state = 'cast'; st = 0;
+    setHint();
+    sync();
+  }
+  function land(f) {
+    fish = fish.filter(x => x !== f);
+    f.mode = 'swim';
+    hanging = { p: f.p, kind: f.kind, gold: f.gold, from: 'catch', fish: f };
+    hook.bx = landX(); hook.hy = geo.S0 - 16;
+    state = 'caught'; st = 0;
+    keep(f.p);
+    draw();
+    showCard(f.p, 'catch');
+  }
+  /* a caught fish hangs under the line, unless the card would cover it; then the line swings left of the card */
+  function landX() {
+    if (innerWidth <= 640) return lineX;
+    const room = Math.floor((W * SC - Math.min(372, W * SC - 60) - 30) / SC) - 14;
+    return Math.max(Math.round(W * 0.2), Math.min(lineX, room));
+  }
+  function keep(p) { caught.add(p.name); store.set('pond-caught', JSON.stringify([...caught])); count(); }
+  function castAgain() {
+    if (state !== 'caught') return;
+    const had = catchEl.contains(document.activeElement);
+    hideCard();
+    const h = hanging;
+    hanging = null;
+    if (motionOff()) {
+      if (h.from === 'catch') putBack(h.fish, false);
+      hook.bx = lineX; hook.hy = geo.hookY;
+      state = 'idle';
+      draw();
+    } else {
+      const a = PX.sc(h.kind, h.gold, false, true);
+      drop = { h, cx: hook.bx, x: hook.bx - a.mouth[0], y: hook.hy + 1 - a.mouth[1] };
+      state = 'drop'; st = 0;
+      hook.bx = lineX; hook.hy = geo.hookY;
+      ripples.push({ x: lineX, t: 0 });
+    }
+    setHint();
+    if (had) cv.focus({ preventScroll: true });
+  }
+  /* a released fish swims off; if some places have not been in the pond yet, one of them takes its spot */
+  function putBack(f, splash) {
+    const fresh = PLACES.filter(p => !fish.some(x => x.p === p) && !caught.has(p.name));
+    if (f && !fresh.length) {
+      f.x = clamp(lineX - f.w / 2, geo.xl(geo.S1 + 8) + 3, geo.xr(geo.S1 + 8) - 3 - f.w); f.y = f.by = geo.S1 + 5; f.dir = Math.random() < 0.5 ? 1 : -1; f.mode = 'swim'; f.flee = splash ? 1.4 : 0;
+      fish.push(f);
+      return;
+    }
+    if (f && splash) { f.x = clamp(lineX - f.w / 2, geo.xl(geo.S1 + 8) + 3, geo.xr(geo.S1 + 8) - 3 - f.w); f.y = f.by = geo.S1 + 5; f.mode = 'swim'; f.flee = 1.2; f.blink = { t: 0, out: true, wait: 1 }; fish.push(f); }
+    if (fresh.length) {
+      const p = fresh[Math.floor(Math.random() * fresh.length)], i = Math.floor(Math.random() * 10), nf = makeFish(p, i, 10);
+      if (splash) nf.blink = { t: 0, out: false, wait: f ? 1.1 : 0.3 };
+      fish.push(nf);
+    }
+  }
+
+  /* ---------- each frame, twelve times a second ---------- */
+  function update(dt) {
+    tick++;
+    clock += dt;
+    st += dt;
+    for (const f of fish) {
+      if (f.blink) { f.blink.t += dt; if (f.blink.t > f.blink.wait + 0.7) { if (f.blink.out) f.dead = true; f.blink = 0; } }
+      if (f.mode === 'swim') {
+        const sp = f.v * (f.flee > 0 ? 3 : 1);
+        f.flee = Math.max(0, f.flee - dt);
+        f.x += f.dir * sp * dt;
+        f.ph += dt * 0.9;
+        f.y = f.by + Math.round(Math.sin(f.ph) * 0.8);
+        const lo = geo.xl(f.y + f.h) + 2, hi = geo.xr(f.y + f.h) - 2 - f.w;
+        if (f.x < lo) { f.x = lo; f.dir = 1; } else if (f.x > hi) { f.x = hi; f.dir = -1; }
+        else if (Math.random() < dt * 0.035) f.dir = -f.dir;
+        f.bt -= dt;
+        if (f.bt <= 0) { const m = mouthOf(f); bubbles.push({ x: m.x + f.dir, y: m.y - 1, t: 0, big: Math.random() < 0.4 }); f.bt = 4 + Math.random() * 7; }
+      } else if (f.mode === 'seek') {
+        f.dir = hook.bx >= f.x + f.w / 2 ? 1 : -1;
+        const m = mouthOf(f), dx = hook.bx - m.x, dy = hook.hy - m.y, d = Math.hypot(dx, dy);
+        if (d <= 1.2 || st > 4) { f.x += dx; f.y += dy; f.mode = 'bite'; state = 'bite'; st = 0; ripples.push({ x: hook.bx, t: 0 }); }
+        else { const s = Math.min(d, 24 * dt); f.x += dx / d * s; f.y += dy / d * s; }
+      }
+    }
+    fish = fish.filter(f => !f.dead);
+    for (const b of bubbles) { b.t += dt; b.y -= 9 * dt; b.x += Math.sin(b.t * 5) * 2 * dt; }
+    bubbles = bubbles.filter(b => b.y > geo.S1 + 1 && b.t < 9);
+    for (const r of ripples) r.t += dt;
+    ripples = ripples.filter(r => r.t < 1.1);
+    for (const d of drops) { d.t += dt; d.vy += 110 * dt; d.x += d.vx * dt; d.y += d.vy * dt; }
+    drops = drops.filter(d => d.t < 0.7 && d.y < geo.S0 + 2);
+    if (state === 'idle' && Math.floor(clock / 2.6) !== Math.floor((clock - dt) / 2.6)) ripples.push({ x: hook.bx, t: 0, soft: true });
+    if (state === 'cast') {
+      const k1 = Math.min(1, st / 0.3);
+      hook.bx = Math.round(lerp(cast.x0, cast.x1, 1 - Math.pow(1 - k1, 3)));
+      if (k1 >= 1 && !cast.landed) { cast.landed = true; ripples.push({ x: cast.x1, t: 0 }); splash(cast.x1, 4); }
+      const k2 = clamp((st - 0.3) / 0.45, 0, 1);
+      hook.hy = Math.round(lerp(geo.S0 + 2, cast.y1, k2));
+      if (k2 >= 1) { state = 'seek'; st = 0; target.mode = 'seek'; }
+    } else if (state === 'bite' && st > 0.6) {
+      const f = target;
+      fish = fish.filter(x => x !== f);
+      f.mode = 'swim';
+      hanging = { p: f.p, kind: f.kind, gold: f.gold, from: 'catch', fish: f };
+      reel = { x0: hook.bx, y0: hook.hy, wet: true };
+      state = 'reel'; st = 0;
+      keep(f.p);
+    } else if (state === 'reel') {
+      const k = clamp(st / 0.7, 0, 1), e = ease(k);
+      hook.hy = Math.round(lerp(reel.y0, geo.S0 - 16, e));
+      hook.bx = Math.round(lerp(reel.x0, landX(), e));
+      if (reel.wet && hook.hy < geo.S0) { reel.wet = false; splash(hook.bx, 9); ripples.push({ x: hook.bx, t: 0 }); }
+      if (k >= 1) { state = 'caught'; st = 0; target = null; showCard(hanging.p, 'catch'); }
+    } else if (state === 'drop') {
+      drop.y += 70 * dt;
+      if (drop.y >= geo.S0) {
+        splash(drop.cx, 7);
+        ripples.push({ x: drop.cx, t: 0 });
+        if (drop.h.from === 'catch') putBack(drop.h.fish, true);
+        drop = null;
+        state = 'idle'; st = 0;
+        setHint();
+      }
+    }
+  }
+  function splash(x, n) { for (let i = 0; i < n; i++) drops.push({ x: x + (Math.random() - 0.5) * 4, y: geo.S0 - 1, vx: (Math.random() - 0.5) * 30, vy: -16 - Math.random() * 20, t: 0 }); }
+
+  function draw() {
+    if (!geo) return;
+    g.drawImage(geo.cv, 0, 0);
+    const { S0, S1, xl, xr, water } = geo;
+    geo.stars.forEach(([x, y, sky], i) => { if ((tick + i * 7) % 29 < 3) px(x, y, sky); });
+    for (let x = Math.ceil(xl(S0)) + 1; x < xr(S0); x++) if (((x + (tick >> 1)) * 7 + Math.floor(x / 13)) % 9 < 3) px(x, S0, '#7fd3d9');
+    [[0.08, 0.62], [0.17, 0.4], [0.31, 0.72], [0.66, 0.55], [0.9, 0.42], [0.95, 0.7], [0.48, 0.3]].forEach(([a, b], i) => {
+      const on = Math.sin(clock * 1.7 + i * 2.1) > -0.35, x = Math.round(a * W + Math.sin(clock * 0.5 + i) * 1.2), y = Math.round(b * (S0 - 2) + Math.cos(clock * 0.4 + i * 1.3));
+      if (!on) return;
+      alpha(x - 1, y, '#f9f3a0', 0.35); alpha(x + 1, y, '#f9f3a0', 0.35); alpha(x, y - 1, '#f9f3a0', 0.35); alpha(x, y + 1, '#f9f3a0', 0.35);
+      px(x, y, '#fbf6c4');
+    });
+    for (const b of bubbles) { if (b.big) { px(b.x, b.y - 1, '#8fd3dc'); px(b.x - 1, b.y, '#8fd3dc'); px(b.x + 1, b.y, '#8fd3dc'); px(b.x, b.y + 1, '#8fd3dc'); } else px(b.x, b.y, '#8fd3dc'); }
+    for (const f of fish) {
+      if (f.blink && (f.blink.t > f.blink.wait ? (tick & 1) : !f.blink.out)) continue;
+      const a = PX.sc(f.kind, f.gold, f.dir < 0);
+      g.drawImage(a.c, Math.round(f.x) - a.pad, Math.round(f.y) - a.pad);
+    }
+    for (const r of ripples) {
+      const k = r.t / 1.1;
+      [[3 + k * 12, 0.9 + k * 1.2, '#b3f3ef'], [1 + k * 8, 0.6 + k * 0.8, '#73cdd2']].forEach(([rx, ry, c], j) => {
+        if (r.soft && j === 0 && k > 0.6) return;
+        let n = 0;
+        for (let t = 0; t < 6.283; t += 0.05) {
+          const x = Math.round(r.x + Math.cos(t) * rx), y = Math.round(S0 + 1.6 + Math.sin(t) * ry);
+          if (y < S0 || y > S1 + 1 || !water(x, y) || Math.abs(x - r.x) < 2) continue;
+          if (n++ % (k > 0.5 ? 2 : 1) === 0) alpha(x, y, c, 1 - k * 0.8);
+        }
+      });
+    }
+    const LINE = '#d9e7eb', bx = hook.bx;
+    const lifted = state === 'reel' || state === 'caught';
+    if (!lifted) {
+      const bob = state === 'bite' ? 1 + (tick & 1) : (Math.floor(clock * 1.3) % 2);
+      const by = S0 - 3 + bob;
+      seg(lineX, 0, bx, by - 1, LINE);
+      px(bx, by, '#e2574c'); rect(bx - 1, by + 1, 3, 1, '#e2574c'); rect(bx - 1, by + 2, 3, 2, '#f4f1e8'); px(bx, by + 4, '#f4f1e8');
+      const hy = hook.hy;
+      for (let y = by + 5; y < hy - 2; y++) if (y % 2 === 0 || y > S1 + 4) px(bx, y, '#79a6b2');
+      [[0, -3], [0, -2], [0, -1], [0, 0], [0, 1], [-1, 2], [-2, 2], [-3, 1], [-3, 0], [-2, 1]].forEach(([dx, dy], i) => px(bx + dx, hy + dy, i === 9 ? '#8fa3aa' : '#cfdde1'));
+      px(bx, hy - 3, '#eef6f8');
+      if (state === 'bite' && target) {
+        const ex = Math.round(target.x + target.w / 2), ey = Math.round(target.y) - 9;
+        rect(ex - 2, ey - 1, 5, 9, '#04131b');
+        rect(ex, ey, 1, 4, '#ffd34d'); px(ex, ey + 6, '#ffd34d');
+      }
+    } else if (hanging) {
+      const hy = hook.hy, by = hy - 8;
+      seg(lineX, 0, bx, by - 1, LINE);
+      px(bx, by, '#e2574c'); rect(bx - 1, by + 1, 3, 1, '#e2574c'); rect(bx - 1, by + 2, 3, 2, '#f4f1e8'); px(bx, by + 4, '#f4f1e8');
+      for (let y = by + 5; y <= hy; y++) px(bx, y, LINE);
+      const a = PX.sc(hanging.kind, hanging.gold, false, true), fx = bx - a.mouth[0], fy = hy + 1 - a.mouth[1];
+      g.drawImage(a.c, fx - a.pad, fy - a.pad);
+      if (state === 'caught') {
+        const star = (x, y, c) => { px(x, y, '#ffffff'); px(x - 1, y, c); px(x + 1, y, c); px(x, y - 1, c); px(x, y + 1, c); };
+        if ((tick >> 2) % 3 !== 0) star(fx - 4, fy + 3, '#74f0db');
+        if ((tick >> 2) % 3 !== 1) star(fx + a.w + 3, fy + 7, '#74f0db');
+        if ((tick >> 2) % 3 !== 2) star(fx + a.w + 1, fy - 1, '#ffd34d');
+      }
+    }
+    if (drop) {
+      const a = PX.sc(drop.h.kind, drop.h.gold, false, true);
+      g.drawImage(a.c, drop.x - a.pad, Math.round(drop.y) - a.pad);
+    }
+    for (const d of drops) px(d.x, d.y, '#e6fbfa');
+  }
+
+  /* ---------- the loop runs only while the pond is on screen and the fish may move ---------- */
+  let raf = 0, on = false, lastT = 0, acc = 0, visible = false;
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    acc += Math.min(0.25, (now - lastT) / 1000);
+    lastT = now;
+    if (acc < 1 / 12) return;
+    update(Math.min(acc, 0.2));
+    acc = 0;
+    draw();
+  }
+  function sync() {
+    const live = visible && !document.hidden && !motionOff() && !caseOpen;
+    if (live && !on) { on = true; lastT = performance.now(); acc = 0; raf = requestAnimationFrame(loop); }
+    else if (!live && on) {
+      on = false;
+      cancelAnimationFrame(raf);
+      settle(motionOff() && visible && !document.hidden && !caseOpen);
+    }
+  }
+  /* when the loop stops mid-catch: with motion switched off the catch lands at once; off screen it is called off */
+  function settle(finish) {
+    if (state === 'cast' || state === 'seek' || state === 'bite') {
+      const f = target;
+      target = null; cast = null;
+      if (finish) { land(f); return; }
+      f.mode = 'swim';
+    } else if (state === 'reel') {
+      const h = hanging;
+      hanging = null; reel = null; target = null;
+      if (finish) { land(h.fish); return; }
+      putBack(h.fish, false);
+    } else if (state === 'drop') {
+      if (drop.h.from === 'catch') putBack(drop.h.fish, false);
+      drop = null;
+    } else return;
+    state = 'idle';
+    hook.bx = lineX; hook.hy = geo.hookY;
+    setHint();
+    draw();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      visible = es[es.length - 1].isIntersecting;
+      if (!visible && !catchEl.hidden && getComputedStyle(catchEl).position === 'fixed') castAgain();
+      sync();
+    }, { rootMargin: '60px 0px' }).observe(game);
+  } else visible = true;
+  document.addEventListener('visibilitychange', sync);
+
+  /* ---------- the card ---------- */
+  function showCard(p, how) {
+    const c = catOf(p.cat), sp = PX.SPECIES[c.kind];
+    $('#catchKicker').textContent = how === 'box' ? 'From the tackle box' : how === 'search' ? 'Found it' : p.fav ? 'Caught a golden one!' : 'Caught one!';
+    const fishName = c.fish || sp.name;
+    $('#catchSpecies').textContent = `${p.fav ? 'Golden ' + fishName.toLowerCase() : fishName} · ${c.name}`;
+    PX.icon($('#catchFish'), c.kind, !!p.fav, innerWidth <= 640 ? 5 : 4);
+    const nameEl = $('#catchName');
+    nameEl.textContent = p.name;
+    zh(nameEl, p.name);
+    const meta = $('#catchMeta');
+    meta.textContent = where(p);
+    if (p.local && p.local !== p.name) {
+      const s = document.createElement('span');
+      s.textContent = p.local;
+      zh(s, p.local);
+      meta.append(' · ', s);
+    }
+    $('#catchWhy').textContent = p.why || '';
+    $('#catchWhyRow').hidden = !p.why;
+    $('#catchMap').href = p.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ', ' + where(p))}`;
+    catchEl.hidden = false;
+    setHint();
+    catchEl.scrollTop = 0;
+    catchEl.focus({ preventScroll: true });
+  }
+  function hideCard() { catchEl.hidden = true; }
+  function setHint() {
+    const busy = state !== 'idle' || !catchEl.hidden;
+    hintEl.classList.toggle('off', busy);
+    if (busy) return;
+    const n = caught.size;
+    const html = n === 0 ? '<span class="hint-mouse">Click the water to drop your hook</span><span class="hint-touch">Tap the water to drop your hook</span>'
+      : n >= PLACES.length ? 'You caught every fish in the pond'
+      : n < 3 && PLACES.some(p => p.fav) ? 'Gold fish are my favorites' : 'The tackle box has every place';
+    if (hintEl.innerHTML !== html) hintEl.innerHTML = html;
+  }
+  /* a place picked in the tackle box or in search goes straight onto the hook */
+  function show(i, how) {
+    const p = PLACES[i];
+    if (!p || !geo) return;
+    if (state === 'caught' && hanging && hanging.p === p) { showCard(p, how); return; }
+    if (target) { target.mode = 'swim'; target = null; }
+    if (hanging && hanging.from === 'catch') putBack(hanging.fish, false);
+    if (drop && drop.h.from === 'catch') putBack(drop.h.fish, false);
+    cast = null; reel = null; drop = null;
+    hanging = { p, kind: kindOf(p), gold: !!p.fav, from: how };
+    hook.bx = landX(); hook.hy = geo.S0 - 16;
+    state = 'caught'; st = 0;
+    draw();
+    showCard(p, how);
+  }
+
+  cv.addEventListener('click', e => {
+    const r = cv.getBoundingClientRect();
+    castAt((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height);
+  });
+  cv.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    if (state === 'caught') { castAgain(); return; }
+    const pool = fish.filter(f => !f.blink && !caught.has(f.p.name)), f = (pool.length ? pool : fish)[Math.floor(Math.random() * (pool.length || fish.length))];
+    if (!f) return;
+    const m = mouthOf(f);
+    castAt(m.x + f.dir * 3, m.y);
+  });
+  $('#castAgain').addEventListener('click', castAgain);
+
+  /* ---------- the tackle box ---------- */
+  const tbox = $('#tbox'), cravesEl = $('#craves'), tanksEl = $('#tanks'), tackleBtn = $('#tackleBtn');
+  let crave = 'All', chose = false, tipEl = null;
+  (() => {
+    const tally = (list, key) => { const m = new Map(); list.forEach(p => m.set(key(p), (m.get(key(p)) || 0) + 1)); return m; };
+    const byCat = tally(PLACES, p => p.cat);
+    const chips = CATS.filter(c => byCat.get(c.id)).sort((a, b) => byCat.get(b.id) - byCat.get(a.id) || CATS.indexOf(a) - CATS.indexOf(b));
+    cravesEl.innerHTML = chips.length > 1 ? [`<button class="crave" type="button" data-cat="All" aria-pressed="true">All<b>${PLACES.length}</b></button>`,
+      ...chips.map(c => `<button class="crave" type="button" data-cat="${esc(c.id)}" aria-pressed="false"><canvas aria-hidden="true"></canvas>${esc(c.name)}<b>${byCat.get(c.id)}</b></button>`)].join('') : '';
+    $$('.crave canvas', cravesEl).forEach(cv => PX.icon(cv, catOf(cv.parentElement.dataset.cat).kind, false, 1));
+    /* one tank per country, biggest first; inside, places sit together by city, favorites first */
+    const byLand = tally(PLACES, p => countryOf(p).id);
+    const lands = [...byLand.keys()].sort((a, b) => byLand.get(b) - byLand.get(a) || COUNTRIES.findIndex(c => c.id === a) - COUNTRIES.findIndex(c => c.id === b));
+    tanksEl.innerHTML = lands.map((id, li) => {
+      const items = PLACES.map((p, i) => [p, i]).filter(([p]) => countryOf(p).id === id);
+      const byTown = tally(items.map(([p]) => p), regionOf);
+      items.sort(([a], [b]) => byTown.get(regionOf(b)) - byTown.get(regionOf(a)) || regionOf(a).localeCompare(regionOf(b)) || !!b.fav - !!a.fav || a.name.localeCompare(b.name));
+      const land = countryOf(items[0][0]), tid = `tank-${li}`;
+      return `<section class="tank" data-land="${esc(id)}" aria-labelledby="${tid}"><canvas class="tank-art" aria-hidden="true"></canvas>
+<h3 class="tank-label" id="${tid}"><canvas aria-hidden="true"></canvas>${esc(land.name || 'Elsewhere')}<span class="n">${items.length}</span></h3>
+<ul>${items.map(([p, i]) => { const c = catOf(p.cat); return `<li data-cat="${esc(p.cat)}"><button class="tank-item${p.fav ? ' fav' : ''}" type="button" data-place="${i}" data-find="Place" data-title="${esc(p.name)}" data-text="${esc([c.name, p.city, p.region, land.name, p.local, p.why].filter(Boolean).join(' '))}"><span class="fi" aria-hidden="true"><canvas></canvas></span><span class="nm"${CJK.test(p.name) ? ' lang="zh-CN"' : ''}>${esc(p.name)}${p.fav ? '<span class="sr">, one of my favorites</span>' : ''}</span><span class="c">${esc(p.city)}</span></button></li>`; }).join('')}</ul></section>`;
+    }).join('');
+    $$('.tank', tanksEl).forEach(t => { const cv = $('.tank-label canvas', t); if (!PX.flag(cv, t.dataset.land, 2)) cv.remove(); });
+    $$('.tank-item', tanksEl).forEach(b => { const p = PLACES[+b.dataset.place]; PX.icon($('.fi canvas', b), kindOf(p), !!p.fav, 1); });
+    PX.icon($('#boxIco2'), 'box', false, 3);
+    PX.icon($('#boxIco'), 'box', false, 2);
+    PX.icon($('#hudFish'), 'snapper', false, 2);
+  })();
+  function filterBox() {
+    $$('.crave', cravesEl).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === crave)));
+    $$('.tank', tanksEl).forEach(t => {
+      let n = 0;
+      $$('li', t).forEach(li => { const show = crave === 'All' || li.dataset.cat === crave; li.hidden = !show; if (show) n++; });
+      t.hidden = !n;
+      $('.n', t).textContent = n;
+    });
+    const n = PLACES.filter(p => crave === 'All' || p.cat === crave).length, c = catOf(crave);
+    $('#tboxSub').textContent = c ? `${c.name}: ${n} ${n === 1 ? 'place' : 'places'}. Pick a fish or a name.` : `All ${PLACES.length} places in the pond, sorted by country. Pick a fish or a name.`;
+    drawTanks();
+  }
+  function drawTanks() {
+    $$('.tank:not([hidden])', tanksEl).forEach((t, ti) => {
+      const art = $('.tank-art', t), cw = t.clientWidth;
+      if (!cw) return;
+      const items = $$('li:not([hidden]) .tank-item', t).map(b => PLACES[+b.dataset.place]), n = items.length;
+      const k = Math.floor(cw / 3) >= Math.max(96, n * 13) ? 3 : 2, w = Math.max(60, Math.floor(cw / k)), h = n > 12 ? 62 : n > 7 ? 56 : 46;
+      const info = PX.drawTank(art, { W: w, H: h, deco: t.dataset.land, kinds: items.map(kindOf), items, seed: 5 + ti * 7 });
+      art.style.width = w * k + 'px';
+      art.style.height = h * k + 'px';
+      art._spots = info.spots;
+      art._k = k;
+    });
+  }
+  function spotAt(art, e) {
+    const r = art.getBoundingClientRect(), k = r.width / art.width, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+    return (art._spots || []).find(s => x >= s.x - 2 && x <= s.x + s.w + 2 && y >= s.y - 2 && y <= s.y + s.h + 2) || null;
+  }
+  function hideTip() { if (tipEl) { tipEl.remove(); tipEl = null; } }
+  function openBox() {
+    if (tbox.open) return;
+    chose = false;
+    if (typeof tbox.showModal === 'function') tbox.showModal(); else tbox.setAttribute('open', '');
+    root.classList.add('box-open');
+    filterBox();
+    tbox.scrollTop = 0;
+  }
+  function choose(i) {
+    chose = true;
+    if (tbox.open) tbox.close();
+    show(i, 'box');
+  }
+  tackleBtn.addEventListener('click', openBox);
+  $('#tboxClose').addEventListener('click', () => tbox.close());
+  tbox.addEventListener('close', () => {
+    root.classList.remove('box-open');
+    hideTip();
+    if (!chose && (document.activeElement === document.body || !document.activeElement)) tackleBtn.focus();
+  });
+  tbox.addEventListener('click', e => {
+    const r = tbox.getBoundingClientRect();
+    if (e.target === tbox && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) { tbox.close(); return; }
+    const chip = e.target.closest('.crave');
+    if (chip) { crave = chip.dataset.cat; filterBox(); return; }
+    const item = e.target.closest('.tank-item');
+    if (item) { choose(+item.dataset.place); return; }
+    const art = e.target.closest('.tank-art');
+    if (art) { const s = spotAt(art, e); if (s) choose(PLACES.indexOf(s.it)); }
+  });
+  tanksEl.addEventListener('pointermove', e => {
+    const art = e.target.closest('.tank-art');
+    const s = art && e.pointerType === 'mouse' ? spotAt(art, e) : null;
+    if (!s) { hideTip(); if (art) art.style.cursor = 'default'; return; }
+    art.style.cursor = 'pointer';
+    if (tipEl && tipEl._s === s) return;
+    hideTip();
+    tipEl = document.createElement('span');
+    tipEl.className = 'tip';
+    tipEl._s = s;
+    tipEl.textContent = `${s.it.name} · ${s.it.city}`;
+    zh(tipEl, s.it.name);
+    const k = art.getBoundingClientRect().width / art.width;
+    tipEl.style.top = art.offsetTop + s.y * k - 10 + 'px';
+    art.parentElement.appendChild(tipEl);
+    const half = tipEl.offsetWidth / 2, cx = art.offsetLeft + (s.x + s.w / 2) * k;
+    tipEl.style.left = clamp(cx, art.offsetLeft + half, art.offsetLeft + art.offsetWidth - half) + 'px';
+    tipEl.style.setProperty('--nub', (cx - parseFloat(tipEl.style.left)).toFixed(1) + 'px');
+  });
+  tanksEl.addEventListener('pointerleave', hideTip);
+
+  count();
+  layout();
+  return {
+    layout,
+    sync,
+    join: () => ({ joins, el: cv }),
+    find(i) {
+      game.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      show(i, 'search');
+    },
+    closeCard() { if (state !== 'caught') return false; castAgain(); return true; },
+    get boxOpen() { return !!tbox.open; },
+    get debug() { return { state, fish, hanging, caught: [...caught], W, H, SC, lineX, joins, geo }; }
+  };
+}
+
+Pond = makePond();
+
 /* ---------------- start ---------------- */
 function onResize() {
   resizeCanvas();
+  if (Pond) Pond.layout();
   measure();
   gaugeH = gaugeEl.clientHeight;
   if (W !== lastW) { lastW = W; initParticles(); }
